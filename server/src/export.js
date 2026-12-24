@@ -21,9 +21,9 @@ export async function exportSite(out, { reports = true, log = console.log } = {}
   };
   let answers = 0, files = 0;
   const say = async (url, value) => { answers += 1; await write(url, value); };
-  for (const ds of ['official', 'sample']) {
-    if (ds === 'sample' && !(await setting('sample_enabled', true))) continue;
-    const m = await meta(ds);
+  // Only the official data goes public. The fictional demonstration stays on a server install.
+  for (const ds of ['official']) {
+    const m = { ...await meta(ds), sample_enabled: false };
     await say(`/meta?dataset=${ds}`, m); await say(`/events?dataset=${ds}`, await events(ds));
     const insts = await listInstitutions(ds); await say(`/institutions?dataset=${ds}`, insts);
     for (const i of insts) await say(`/institutions/${i.code}/indicators`, await institutionIndicators(i.code));

@@ -47,7 +47,8 @@ export function AppProvider({ children }) {
   const [lang, setLangState] = useState(() => (store.get('icpm.lang') === 'en' ? 'en' : 'id'));
   const [periods, setPeriods] = useState({});
   const loc = useLocation();
-  const sample = loc.pathname === '/contoh' || loc.pathname.startsWith('/contoh/');
+  // The fictional demonstration exists only on a server install, never on the public static site.
+  const sample = !__STATIC__ && (loc.pathname === '/contoh' || loc.pathname.startsWith('/contoh/'));
   const dataset = sample ? 'sample' : 'official';
   const { data: meta, error } = useApi(`/meta?dataset=${dataset}`);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
