@@ -1,0 +1,762 @@
+brand.logo_alt|Logo ICPM|ICPM logo
+profile.notes|Catatan kritis dan penilaian luar|Critical notes and outside assessments
+profile.notes_lead|Fakta bersumber tentang institusi atau pejabat ini. Bagian ini dibaca bersama nilai dan tidak menambah bobot.|Sourced facts about this institution or official. Read them alongside the score. They add no weight.
+nav.institutions|K&L|Institutions
+inst.title|Kementerian dan lembaga|Ministries and agencies
+inst.lead|Nilai 66 kementerian dan lembaga, dikelompokkan menurut kementerian koordinatornya.|Scores for 66 ministries and agencies, grouped by their coordinating ministry.
+inst.search_ph|Nama institusi atau pejabat|Institution or official
+inst.sort_group|Kementerian koordinator|Coordinating ministry
+inst.sort_low|Nilai terendah|Lowest score
+inst.sort_high|Nilai tertinggi|Highest score
+inst.sort_name|Nama|Name
+inst.count|{n} institusi|{n} institutions
+inst.name|Institusi|Institution
+inst.officials|Pejabat|Officials
+inst.note|Angka survei yang tampak tinggi belum tentu berarti nilai tinggi, karena setiap angka dibaca terhadap ambang resmi sumbernya atau terhadap institusi lain.|A high survey figure does not always mean a high score, because each figure is read against the official thresholds of its source or against other institutions.
+lang.label|Pilih bahasa|Choose language
+nav.skip|Lewati ke isi|Skip to content
+nav.label|Navigasi utama|Main navigation
+nav.menu|Menu|Menu
+nav.overview|Ikhtisar|Overview
+nav.cabinet|Kabinet|Cabinet
+nav.compare|Bandingkan|Compare
+nav.changes|Perombakan|Reshuffles
+nav.method|Metodologi|Methodology
+nav.reports|Laporan|Reports
+common.loading|Memuat data|Loading data
+common.unknown|Belum diketahui|Not yet known
+common.no_data|Belum ada nilai|No score yet
+common.no_source|Tanpa sumber|No source
+common.page|hal.|p.
+common.period|Periode|Period
+common.all|Semua|All
+common.search|Cari|Search
+common.to|sampai|to
+common.now|sekarang|present
+common.days|{n} hari|{n} days
+common.nonparty|Nonpartai|No party affiliation
+sample.banner|Data contoh.|Sample data.
+sample.note|Semua orang, lembaga, dan angka di bagian ini fiktif.|Every person, institution, and figure in this section is fictional.
+sample.exit|Kembali ke data resmi|Return to the official data
+dataset.official|Data resmi|Official data
+dataset.sample|Data contoh (fiktif)|Sample data (fictional)
+foot.independent|ICPM adalah platform analisis independen, bukan situs pemerintah atau alat kampanye. Nilai disusun dari sumber publik dan menggambarkan institusi, bukan pribadi pejabatnya.|ICPM is an independent analytical platform, not a government site or campaign tool. Scores draw on public sources and describe institutions, not individuals.
+foot.sample|Lihat peragaan dengan data contoh|See a demonstration with sample data
+foot.admin|Administrasi|Administration
+photo.alt|Foto {name}|Photograph of {name}
+photo.fictional|Tokoh fiktif, tanpa foto|Fictional person, no photo
+photo.credit|Foto|Photo
+photo.source|Sumber foto|Photo source
+photo.bulk|Unggah banyak foto|Upload many photos
+photo.bulk_note|Beri nama setiap berkas sesuai nama pejabat, misalnya airlangga-hartarto.jpg. Sistem mencocokkannya sendiri. Semua foto dalam satu unggahan memakai tautan sumber yang sama.|Name each file after the official, for example airlangga-hartarto.jpg. Matching is automatic. All photos in one upload share the same source link.
+photo.bulk_genuine|Saya sudah memeriksa bahwa semua foto ini asli, bukan buatan AI, dan cocok dengan nama berkasnya.|I have checked that all photos are genuine, not AI images, and match their file names.
+photo.bulk_match|{n} foto cocok dengan nama pejabat|{n} photos matched to officials
+photo.bulk_unmatched|Tidak dikenali|Not recognized
+photo.bulk_done|{n} foto tersimpan.|{n} photos saved.
+photo.bulk_go|Unggah semua yang cocok|Upload all matches
+wiki.title|Ambil dari Wikimedia Commons|Get from Wikimedia Commons
+wiki.lead|Sistem mencari gambar utama pada artikel Wikipedia setiap nama. Periksa wajah dan lisensinya, lalu centang yang benar. Hanya berkas berlisensi bebas yang bisa diambil, dan kreditnya ikut disimpan.|The system looks up the lead image of each Wikipedia article. Check the face and the license, then tick the right ones. Only freely licensed files can be imported, and the credit is stored with them.
+wiki.photos|Foto pejabat|Photos of officials
+wiki.emblems|Logo K&L|Institution logos
+wiki.find|Cari untuk {n} yang belum ada|Search for the {n} still missing
+wiki.none_missing|Semua sudah terisi.|Nothing is missing.
+wiki.not_free|Lisensi tidak bebas|Not a free license
+wiki.no_hit|Tidak ditemukan|Not found
+wiki.confirm|Saya sudah memeriksa bahwa setiap gambar yang dicentang cocok dengan namanya dan asli.|I have checked that every ticked image matches its name and is genuine.
+wiki.import|Ambil {n} gambar terpilih|Import {n} selected images
+wiki.progress|Menyimpan {i} dari {n}|Saving {i} of {n}
+wiki.done|{n} gambar tersimpan.|{n} images saved.
+wiki.failed|{n} gambar gagal diambil.|{n} images could not be imported.
+wiki.tick|Centang semua yang berlisensi bebas|Tick everything under a free license
+wiki.untick|Kosongkan centang|Clear ticks
+wiki.logo|Nama berkas di Wikimedia Commons|File name on Wikimedia Commons
+wiki.logo_go|Pakai sebagai logo|Use as logo
+photo.saved|Foto tersimpan.|Photo saved.
+photo.rules|Unggah foto resmi berukuran minimal 400 x 500 piksel. Sistem memotongnya menjadi 4:5 tanpa filter. Geser untuk mengatur posisi wajah.|Upload an official photo of at least 400 x 500 pixels. It is cropped to 4:5 with no filters. Use the sliders to position the face.
+photo.choose|Pilih berkas foto|Choose a photo file
+photo.x|Posisi mendatar|Horizontal position
+photo.y|Posisi tegak|Vertical position
+photo.genuine|Saya sudah memeriksa bahwa ini foto asli {name}, bukan gambar buatan AI, dan sumbernya benar.|I have checked that this is a genuine photograph of {name}, not an AI image, and that the source is correct.
+photo.upload|Simpan foto|Save photo
+photo.verify|Verifikasi foto|Verify photo
+photo.verified_ok|Foto terverifikasi.|Photo verified.
+photo.is_verified|Terverifikasi|Verified
+photo.remove|Hapus foto|Remove photo
+photo.removed|Foto dihapus.|Photo removed.
+photo.none|Belum ada|None yet
+home.title_none|{total} pejabat aktif, dan bukti belum cukup untuk memberi nilai|{total} officials in office, and not yet enough evidence to score them
+home.title_scored|{scored} dari {total} pejabat sudah memiliki nilai kinerja|{scored} of {total} officials now have a performance score
+home.title_proxy|Seberapa baik kabinet bekerja?|How well is the Cabinet doing?
+home.lead_proxy|Ada {total} menteri, wakil menteri, dan kepala lembaga di Kabinet Merah Putih. Rapor mereka dibaca dari institusi yang mereka pimpin: seberapa bersih, seberapa baik melayani, dan seberapa terbuka.|The Red and White Cabinet has {total} ministers, deputies, and agency heads. We read their report card through the institutions they run: how clean they are, how well they serve, and how open they are.
+home.medians_proxy|Median antarinstitusi untuk setiap aspek.|Median across institutions for each aspect.
+home.title_sample|Begini tampilan ICPM ketika bukti sudah lengkap|What ICPM looks like once the evidence is in
+home.lead_none|Nilai hanya terbit bila bukti terverifikasi mencakup keenam kriteria. Sampai syarat itu terpenuhi, setiap profil menampilkan Data Tidak Memadai beserta apa yang masih kurang.|A score appears only when verified evidence covers all six criteria. Until then, each profile reads Insufficient Data and shows what is still missing.
+home.lead_scored|Setiap nilai dihitung dari enam kriteria dengan bobot yang sama untuk semua pejabat, dan setiap angka dapat ditelusuri ke dokumen sumbernya.|Every score uses the same six weighted criteria for all officials, and every figure can be traced to its source document.
+home.lead_sample|Delapan tokoh fiktif dinilai dengan mesin penilaian yang sama. Gunakan bagian ini untuk mempelajari cara membaca nilai, bukti, dan kelengkapan data.|Eight fictional people are scored by the same engine. Use this section to learn how to read scores, evidence, and data completeness.
+home.active|Pejabat aktif|Officials in office
+home.scored|Memiliki nilai akhir|With an overall score
+home.range|Rentang nilai|Score range
+home.people_n|{n} pejabat|{n} officials
+home.waffle|Kabinet dalam sekilas|The Cabinet at a glance
+home.waffle_note|Setiap logo berdiri di atas nilainya. Makin ke kanan, makin baik.|Every logo sits above its score. The further right, the better.
+home.members|Anggota kabinet contoh|Sample cabinet members
+home.coordinating|Menteri koordinator|Coordinating ministers
+home.all_members|Lihat semua {n} pejabat|See all {n} officials
+home.coverage|Seberapa lengkap buktinya|How complete the evidence is
+home.coverage_note|Biru sudah dihitung. Kuning sudah terkumpul, tetapi belum dihitung.|Blue is counted. Yellow has been collected but not counted yet.
+home.threshold|Batas minimum {n} persen agar sebuah kriteria diberi nilai|Minimum of {n} percent before a criterion is scored
+home.medians|Nilai tengah per kriteria|Median score by criterion
+home.medians_note|Hanya dari penilaian yang sudah terbit.|Published assessments only.
+home.arrivals|Kapan mereka mulai menjabat|When they took office
+home.arrivals_note|{first} dari {total} pejabat memegang jabatannya sejak kabinet dilantik.|{first} of {total} officials have held their post since the Cabinet was sworn in.
+home.arrivals_n|{n} pejabat mulai menjabat|{n} officials took office
+home.vacant|Kursi kosong|Vacant seats
+home.no_vacancy|Tidak ada kursi kosong yang tercatat.|No vacant seats on record.
+home.latest|Perubahan terbaru|Latest changes
+home.all_changes|Lihat seluruh perubahan|See all changes
+dir.title|Direktori kabinet|Cabinet directory
+dir.lead|Hanya pejabat yang sedang menjabat. Mantan pejabat tersimpan di arsip perombakan.|Serving officials only. Former officials are kept in the reshuffle archive.
+dir.search_ph|Nama, jabatan, atau kementerian|Name, position, or ministry
+dir.category|Jenis jabatan|Type of post
+dir.sector|Kementerian koordinator|Coordinating ministry
+dir.class|Klasifikasi|Classification
+dir.sort|Urutkan|Sort by
+dir.view|Tampilan|View
+dir.photos|Foto|Photos
+dir.table|Tabel|Table
+dir.count|Menampilkan {n} dari {total} pejabat|Showing {n} of {total} officials
+dir.empty|Tidak ada pejabat yang cocok. Coba kurangi filter.|No officials match. Try removing a filter.
+dir.vacant|Kosong|Vacant
+dir.vacant_since|Kosong sejak {d}|Vacant since {d}
+sort.protocol|Urutan jabatan|Order of office
+sort.name|Nama|Name
+sort.score|Nilai tertinggi|Highest score
+sort.tenure|Masa jabatan terlama|Longest in post
+category.coordinating|Menteri Koordinator|Coordinating Minister
+category.minister|Menteri|Minister
+category.deputy|Wakil Menteri|Deputy Minister
+category.cabinet_level|Pejabat Setingkat Menteri|Cabinet-level Official
+category_plural.coordinating|Menteri Koordinator|Coordinating Ministers
+category_plural.minister|Menteri|Ministers
+category_plural.deputy|Wakil Menteri|Deputy Ministers
+category_plural.cabinet_level|Pejabat Setingkat Menteri|Cabinet-level Officials
+class_short.outstanding|Sangat Unggul|Outstanding
+class_short.strong|Baik|Strong
+class_short.satisfactory|Cukup Baik|Satisfactory
+class_short.below|Di Bawah Ekspektasi|Below Expectations
+class_short.poor|Buruk|Poor
+class_short.insufficient|Data Tidak Memadai|Insufficient Data
+criterion.policy|Pelaksanaan dan Penyampaian Kebijakan|Policy Execution & Delivery
+criterion.outcome|Hasil dan Dampak|Outcome & Impact
+criterion.budget|Pengelolaan dan Efisiensi Anggaran|Budget Management & Efficiency
+criterion.reform|Reformasi Kelembagaan dan Tata Kelola|Institutional & Governance Reform
+criterion.accountability|Akuntabilitas dan Transparansi Publik|Public Accountability & Transparency
+criterion.alignment|Konsistensi Kebijakan dan Keselarasan Strategis|Policy Consistency & Strategic Alignment
+dimension.effectiveness|Efektivitas|Effectiveness
+dimension.efficiency|Efisiensi|Efficiency
+dimension.implementation|Kinerja Implementasi|Implementation Performance
+dimension.governance|Tata Kelola & Akuntabilitas|Governance & Accountability
+dimension.alignment|Keselarasan Strategis|Strategic Alignment
+score.overall|Nilai akhir|Overall score
+score.completeness|Kelengkapan data|Data completeness
+table.name|Nama|Name
+table.position|Jabatan|Position
+table.last_position|Jabatan terakhir|Last position
+table.institution|Lembaga|Institution
+table.category|Jenis jabatan|Type of post
+table.start|Mulai|Start
+table.end|Selesai|End
+table.note|Keterangan|Note
+table.score|Nilai|Score
+table.class|Klasifikasi|Classification
+table.data|Data|Data
+table.dataset|Jenis data|Dataset
+table.criterion|Kriteria|Criterion
+table.dimension|Dimensi|Dimension
+table.indicator|Indikator|Indicator
+table.weight|Bobot|Weight
+table.coverage|Cakupan bukti|Evidence coverage
+table.target|Target|Target
+table.actual|Realisasi|Actual
+table.source|Sumber|Source
+table.commitment|Komitmen|Commitment
+table.due|Tenggat|Due
+table.status|Status|Status
+profile.since|Menjabat sejak|In office since
+profile.former|Tidak lagi menjabat|No longer in office
+profile.former_note|Halaman ini hanya arsip dan tidak masuk direktori aktif.|This page is an archive record and is not part of the active directory.
+profile.needs_check|Perlu diperiksa|Needs checking
+profile.download|Unduh laporan PDF|Download PDF report
+profile.compare|Bandingkan|Compare
+profile.tenure|Masa jabatan dalam periode|Days in office this period
+profile.assessed_as|Dinilai sebagai|Assessed as
+profile.published|Diterbitkan|Published
+profile.explanation|Penjelasan|Explanation
+profile.institution|Institusi yang dinilai|Institution assessed
+profile.carried_before|Mulai menjabat setelah periode ini|Took office after this period
+profile.carried_partial|Mulai menjabat di tengah periode|Took office during this period
+profile.vs_median|Dibanding median institusi|Compared with the median institution
+profile.vs_note|Selisih nilai setiap aspek dengan median semua institusi, dalam poin.|Difference between each aspect and the median institution, in points.
+profile.strengths|Di atas median|Above the median
+profile.gaps|Di bawah median|Below the median
+profile.criteria_proxy|Enam aspek institusi|Six institutional aspects
+table.median|Median|Median
+table.gap|Selisih|Difference
+profile.criteria|Enam kriteria penilaian|Six assessment criteria
+profile.criteria_note|Buka satu kriteria untuk melihat indikator, bukti, dan sumbernya.|Open a criterion to see its indicators, evidence, and sources.
+profile.coverage_n|{v} dari {t} indikator terisi|{v} of {t} indicators filled
+profile.coverage_line|Cakupan bukti {c} persen, minimum {min} persen.|Evidence coverage {c} percent, minimum {min} percent.
+profile.pending_evidence|Belum dihitung|Not counted yet
+profile.collected|Bukti terkumpul|Evidence collected
+profile.level_none|Pendidikan tinggi|Higher education
+lhkpn.period|Periode laporan|Reporting period
+lhkpn.filed|Tanggal lapor|Filing date
+lhkpn.about|sekitar|about
+profile.quote|Kutipan|Quote
+profile.no_verified|Belum ada data untuk tahun ini.|No data for this year yet.
+profile.look_in|Rujukan data: {s}|Data reference: {s}
+profile.dimensions|Lima dimensi diagnostik|Five diagnostic dimensions
+profile.dimensions_note|Sudut pandang lain atas indikator yang sama. Tidak menambah bobot dan tidak memengaruhi nilai akhir.|Another view of the same indicators. They add no weight and do not affect the overall score.
+profile.history|Nilai institusi dari tahun ke tahun|Institution score, year by year
+profile.no_history|Belum ada penilaian yang terbit.|No assessment has been published yet.
+profile.achievements|Capaian utama|Key achievements
+profile.weaknesses|Kelemahan yang teridentifikasi|Identified weaknesses
+profile.commitments|Komitmen|Commitments
+profile.none_verified|Belum ada catatan yang bersumber.|No sourced records yet.
+profile.descriptive|Informasi deskriptif|Descriptive information
+profile.not_scored|Bagian ini tidak dinilai. Pendidikan, kekayaan, partai, dan latar belakang tidak pernah memengaruhi nilai.|This section is not scored. Education, wealth, party, and background never affect a score.
+profile.not_verified_yet|Belum ditemukan sumber yang dapat dirujuk|No citable source found yet
+profile.posts|Jabatan di kabinet|Cabinet posts
+profile.party|Afiliasi politik|Political affiliation
+profile.evidence|Bukti pendukung|Supporting evidence
+profile.no_evidence|Belum ada bukti untuk periode ini.|There is no evidence for this period yet.
+fact.education|Pendidikan|Education
+fact.career|Riwayat profesional|Professional career
+fact.public_position|Jabatan publik lainnya|Other public positions
+fact.political|Latar belakang politik|Political background
+fact.business|Afiliasi usaha yang diumumkan|Publicly disclosed business affiliations
+lhkpn.title|Harta kekayaan (LHKPN)|Declared wealth (LHKPN)
+lhkpn.year|Tahun laporan|Report year
+lhkpn.assets|Total harta|Total assets
+lhkpn.debt|Utang|Liabilities
+lhkpn.net|Kekayaan bersih|Net wealth
+lhkpn.none|Belum ditemukan laporan LHKPN yang dapat dirujuk. Rujukan resmi adalah e-LHKPN KPK.|No citable LHKPN report has been found yet. The official reference is the KPK e-LHKPN portal.
+lhkpn.note|Angka diambil dari pemberitaan yang mengutip KPK. Laporan yang masuk pada Januari sampai April dihitung sebagai laporan tahun sebelumnya.|Figures come from press reports citing KPK. Reports filed from January to April are counted for the previous year.
+progress.not_started|Belum dimulai|Not started
+progress.in_progress|Berjalan|In progress
+progress.delivered|Dipenuhi|Delivered
+progress.overdue|Lewat tenggat|Overdue
+progress.cancelled|Dibatalkan|Cancelled
+reason.not_published|Belum ada penilaian yang disetujui dan diterbitkan untuk periode ini.|No assessment has been approved and published for this period.
+reason.awaiting_approval|Bukti sudah mencukupi, tetapi penilaian belum diterbitkan.|The evidence is sufficient, but the assessment has not been published.
+reason.criterion_coverage|{criterion}: cakupan bukti baru {coverage} persen.|{criterion}: evidence coverage is only {coverage} percent.
+reason.tenure|Masa jabatan {days} hari dalam periode ini, sedangkan syarat minimum {required} hari.|{days} days in office during this period, while the minimum is {required} days.
+reason.tenure_unknown|Tanggal mulai menjabat belum diketahui.|The start date in office is not yet known.
+cmp.title|Bandingkan pejabat|Compare officials
+cmp.lead|Pilih sampai empat orang. Semua dinilai dengan kerangka yang sama, tetapi tugas dan masa jabatan mereka dapat berbeda.|Choose up to four people. All are assessed with the same framework, though their mandates and time in office may differ.
+cmp.add|Tambah pejabat|Add an official
+cmp.choose|Pilih|Choose
+cmp.full|Sudah empat orang|Four already selected
+cmp.empty|Pilih seorang pejabat untuk mulai membandingkan.|Choose an official to start comparing.
+cmp.remove|Hapus|Remove
+chg.title|Perombakan kabinet|Cabinet reshuffles
+chg.lead|Kronologi pergantian jabatan sejak Oktober 2024, dengan sumber untuk setiap perubahan.|A timeline of changes since October 2024, with a source for each one.
+chg.none|Belum ada perubahan yang tercatat.|No changes on record.
+chg.archive|Arsip mantan anggota kabinet|Archive of former members
+chg.archive_note|Catatan sejarah. Orang dalam daftar ini tidak dinilai sebagai pejabat aktif.|Historical records. People listed here are not assessed as serving officials.
+met.title|Metodologi|Methodology
+met.lead|Satu kerangka, satu mesin hitung, dan aturan yang sama untuk setiap anggota kabinet.|One framework, one calculation engine, and the same rules for every Cabinet member.
+met.version|Versi {v}|Version {v}
+met.weights|Bobot kriteria|Criteria weights
+met.weights_note|Bobot ini tetap dan tidak dapat diubah dari halaman administrasi.|These weights are fixed and cannot be changed in the administration area.
+met.bands|Klasifikasi kinerja|Performance classifications
+met.range|Nilai|Score
+met.under|Di bawah {n}|Below {n}
+met.no_score|Tanpa nilai|No score
+met.rules|Aturan penilaian|Scoring rules
+met.p1|Nilai menggambarkan institusi yang dipimpin, bukan kinerja pribadi. Semua pejabat di satu institusi mendapat nilai yang sama.|The score describes the institution being led, not personal performance. Every official in one institution receives the same score.
+met.p2|Data tahunan berasal dari Survei Penilaian Integritas KPK, opini Ombudsman, opini BPK, evaluasi SAKIP dan pelayanan publik Kementerian PANRB, keterbukaan informasi, dan indeks SPBE.|Yearly data comes from the KPK Integrity Assessment Survey, Ombudsman opinions, BPK audit opinions, the SAKIP and public service evaluations by the Ministry of PANRB, information disclosure results, and the SPBE index.
+met.p3|Bila sumbernya menerbitkan kategori resmi, kategori itu yang dipakai. Indeks KPK di bawah 73 (Rentan) selalu bernilai di bawah 60. Opini WTP bernilai 75 karena itu kewajiban minimum.|Where a source publishes official categories, those are used. A KPK index below 73 (Vulnerable) always scores under 60. An unqualified audit opinion scores 75, because it is a minimum duty.
+met.p4|Angka survei lain dibaca terhadap institusi yang disurvei pada tahun yang sama. Institusi di median mendapat 70, sepersepuluh terbaik mulai 90, dan sepersepuluh terlemah 50 ke bawah.|Other survey figures are read against the institutions surveyed in the same year. The median institution gets 70, the best tenth starts at 90, and the weakest tenth is at 50 or below.
+met.p5|Institusi berkategori Rentan tidak dapat memperoleh nilai akhir 70 atau lebih. Institusi yang belum pernah disurvei sendiri tidak dapat mencapai 80.|An institution in the Vulnerable category cannot reach an overall score of 70. One that has not been surveyed on its own cannot reach 80.
+met.p6|Institusi yang tidak disurvei terpisah memakai nilai institusi asal atau rujukannya. Pejabat yang baru menjabat menerima nilai awal institusinya. Keduanya selalu disebutkan di profil.|Institutions that are not surveyed separately use the figures of a predecessor or a reference institution. Officials who are new in office receive the starting score of their institution. Profiles always say so.
+met.p7|Bila data suatu tahun belum terbit, dipakai angka terakhir yang tersedia dan tahunnya ditulis. Angka diambil apa adanya dari sumber publik dan tidak diaudit ulang oleh ICPM.|When the data for a year is not out yet, the latest available figure is used and its year is shown. Figures are taken as published by public sources and are not re-audited by ICPM.
+met.indicators_proxy|Delapan belas indikator dari sumber publik. Tidak semua institusi memiliki semuanya, dan kekurangannya terlihat pada kelengkapan data.|Eighteen indicators from public sources. Not every institution has all of them, and the gap shows in data completeness.
+met.rule1|Hanya bukti yang sudah diperiksa yang dihitung.|Only evidence that has been checked is counted.
+met.rule2|Setiap indikator diubah ke skala 0 sampai 100 berdasarkan target dan garis dasarnya.|Each indicator is converted to a 0 to 100 scale using its target and baseline.
+met.rule3|Kriteria diberi nilai bila bukti mencakup minimal {cov} persen bobot indikator dan sedikitnya {min} indikator.|A criterion is scored when evidence covers at least {cov} percent of indicator weight and at least {min} indicators.
+met.rule4|Nilai akhir memerlukan keenam kriteria. Bobot tidak pernah dialihkan untuk menutup data yang kosong.|An overall score needs all six criteria. Weights are never shifted to cover missing data.
+met.rule5|Pejabat harus menjabat minimal {days} hari dalam periode penilaian.|An official must have served at least {days} days in the period.
+met.rule6|Pejabat yang berpindah dinilai pada lembaga tempat ia paling lama bertugas dalam periode itu.|An official who moved is assessed at the institution where they served longest in that period.
+met.rule7|Penilaian terbit setelah disetujui orang yang berbeda dari pengusulnya.|An assessment is published after approval by someone other than the person who submitted it.
+met.indicators|Indikator|Indicators
+met.indicators_note|Dua puluh empat indikator dipakai untuk semua. Tiga di antaranya disesuaikan dengan mandat tiap lembaga tanpa mengubah bobot.|All officials share twenty-four indicators. Three are adapted to each institution's mandate without changing the weights.
+met.pick|Lihat indikator untuk lembaga|Show indicators for an institution
+met.common|Kerangka umum|Common framework
+met.method|Arah penilaian|Direction
+met.guide|Rujukan|Reference
+met.adapted|disesuaikan untuk lembaga ini|adapted for this institution
+met.specific|disesuaikan per lembaga|adapted per institution
+met.dimensions|Dimensi diagnostik|Diagnostic dimensions
+met.dimensions_note|Setiap indikator masuk ke tepat satu dimensi. Bobotnya sama dengan bobot efektif pada nilai akhir, sehingga tidak ada bobot baru atau penghitungan ganda.|Each indicator belongs to exactly one dimension. It keeps its effective weight from the overall score, so there is no new weight and no double counting.
+met.never|Yang tidak pernah dinilai|What is never scored
+met.never_note|Pendidikan, kekayaan pribadi, afiliasi politik, dan latar belakang profesi hanya ditampilkan sebagai informasi.|Education, personal wealth, political affiliation, and professional background are shown for information only.
+method.higher|Semakin tinggi semakin baik|Higher is better
+method.lower|Semakin rendah semakin baik|Lower is better
+method.band|Rentang ideal|Ideal range
+method.points|Ambang bertingkat|Stepped thresholds
+method.scale|Skala tetap|Fixed scale
+rep.title|Laporan dan unduhan|Reports and downloads
+rep.lead|Berkas mengikuti bahasa yang sedang dipilih. Data dan nilainya sama dalam kedua bahasa.|Files follow the language you have selected. The data and scores are identical in both.
+rep.cabinet|Laporan kabinet|Cabinet report
+rep.cabinet_note|Sebaran klasifikasi dan daftar seluruh pejabat aktif.|Distribution of classifications and a list of every serving official.
+rep.scores|Tabel nilai|Score table
+rep.scores_note|Nilai akhir, enam kriteria, dan kelengkapan data untuk diolah sendiri.|Overall scores, six criteria, and data completeness for your own analysis.
+rep.member|Laporan per pejabat|Individual report
+rep.member_note|Profil, nilai, bukti, sumber, dan komitmen.|Profile, scores, evidence, sources, and commitments.
+rep.api|Data terbuka|Open data
+rep.api_note|Antarmuka API yang juga dipakai aplikasi Android.|The API that also serves the Android app.
+report.independent|Analisis independen berbasis bukti|Independent, evidence-based analysis
+report.generated|Dibuat pada|Generated on
+report.disclaimer_proxy|Nilai menggambarkan institusi, bukan kinerja pribadi pejabatnya. Angka berasal dari sumber publik yang tercantum pada setiap indikator.|The score describes the institution, not the personal performance of the official. Figures come from the public sources listed with each indicator.
+dir.proxy_note|Angka pada setiap pejabat adalah nilai institusinya, bukan kinerja pribadi. Pejabat di institusi yang sama mendapat nilai yang sama.|The figure for each official is the score of the institution, not personal performance. Officials in the same institution get the same score.
+person.proxy|Nilai institusi {n}|Institution score {n}
+report.disclaimer|Nilai disusun dari bukti yang sudah diperiksa pada tanggal pembuatan. Data Tidak Memadai berarti bukti belum cukup, bukan penilaian negatif.|Scores use evidence checked by the date of this report. Insufficient Data means there is not enough evidence, not a negative assessment.
+report.cabinet_title|Laporan Kinerja Kabinet Merah Putih|Red and White Cabinet Performance Report
+report.cabinet_lead|{scored} dari {total} pejabat aktif memiliki nilai akhir. Median kelengkapan data {completeness} persen.|{scored} of {total} serving officials have an overall score. Median data completeness is {completeness} percent.
+report.all_members|Seluruh pejabat aktif|All serving officials
+dash.distribution|Sebaran klasifikasi|Distribution of classifications
+login.title|Masuk ke administrasi|Sign in to administration
+login.submit|Masuk|Sign in
+login.out|Keluar|Sign out
+login.change|Ganti kata sandi|Change password
+login.forced|Buat kata sandi baru sebelum melanjutkan. Minimal 12 karakter.|Create a new password before you continue. Use at least 12 characters.
+login.changed|Kata sandi berhasil diganti.|Password changed.
+login.mismatch|Kedua kata sandi baru tidak sama.|The two new passwords do not match.
+admin.saved|Tersimpan.|Saved.
+admin.saved_pending|Tersimpan dan masuk antrean pemeriksaan.|Saved and added to the review queue.
+admin.save|Simpan|Save
+admin.back|Kembali|Back
+admin.manage|Kelola|Manage
+admin.open|Buka|Open
+admin.source|Sumber|Source
+admin.view_public|Lihat halaman publik|View public page
+adm.title|Administrasi|Administration
+adm.public|Situs publik|Public site
+adm.dash|Dasbor|Dashboard
+adm.dash_lead|Pekerjaan yang menunggu dan hal yang perlu dilengkapi.|Work in the queue and items still to complete.
+adm.officials|Pejabat dan foto|Officials and photos
+adm.officials_lead|Kelola identitas, foto, partai, dan jabatan pejabat aktif.|Manage identity, photos, party, and posts of serving officials.
+adm.reshuffle|Perombakan|Reshuffle
+adm.entry|Tambah data|Add data
+adm.import|Impor Excel dan CSV|Import Excel and CSV
+adm.documents|Dokumen dan AI|Documents and AI
+adm.review|Verifikasi|Verification
+adm.assessments|Penilaian|Assessments
+adm.audit|Jejak audit|Audit trail
+adm.settings|Pengaturan|Settings
+adm.waiting|Menunggu tindakan|Waiting for action
+adm.setup|Kelengkapan|Setup
+adm.photos|Foto pejabat aktif|Photos of serving officials
+adm.logo|Logo situs|Site logo
+adm.logo_ok|Terpasang|Installed
+adm.logo_missing|Logo ICPM|ICPM logo
+adm.notifications|Pemberitahuan|Notifications
+adm.mark_read|Tandai sudah dibaca|Mark as read
+adm.no_notif|Tidak ada pemberitahuan.|No notifications.
+adm.add_official|Tambah pejabat|Add official
+adm.only_missing|Hanya yang belum punya foto|Only those without a photo
+adm.photo|Foto|Photo
+adm.identity|Nama dan catatan|Name and notes
+adm.bio_party|Biografi dan partai|Biography and party
+adm.posts|Jabatan|Posts
+adm.posts_note|Untuk mengakhiri atau memindahkan jabatan, gunakan menu Perombakan agar riwayat tetap utuh.|To end or move a post, use the Reshuffle page so the history stays intact.
+queue.values|Nilai indikator|Indicator values
+queue.facts|Pendidikan dan karier|Education and career
+queue.lhkpn|LHKPN|LHKPN
+queue.commitments|Komitmen|Commitments
+queue.findings|Capaian dan kelemahan|Achievements and weaknesses
+queue.appointments|Jabatan|Appointments
+queue.party|Afiliasi partai|Party affiliation
+queue.bio|Biografi|Biographies
+queue.officials|Pejabat|Officials
+queue.ai_items|Usulan dari dokumen|Suggestions from documents
+queue.submitted|Penilaian diajukan|Submitted assessments
+queue.approved|Penilaian siap terbit|Assessments ready to publish
+notif.photo_pending|Foto {name} masuk antrean pemeriksaan|Photo of {name} joined the review queue
+notif.reshuffle|Perombakan dicatat: {title}|Reshuffle recorded: {title}
+notif.evidence_withdrawn|Bukti untuk {name} ditarik. Penilaian yang terbit perlu dihitung ulang.|Evidence for {name} was withdrawn. The published assessment needs recalculating.
+notif.assessment_submitted|Penilaian nomor {id} menunggu persetujuan|Assessment number {id} awaits approval
+notif.assessment_returned|Penilaian dikembalikan: {note}|Assessment returned: {note}
+status.draft|Draf|Draft
+status.pending|Antrean|In the queue
+status.verified|Terverifikasi|Verified
+status.rejected|Ditolak|Rejected
+source.official|Dokumen resmi|Official document
+source.media|Media|Media
+source.reference|Rujukan sekunder|Secondary reference
+source.sample|Fiktif|Fictional
+scope.all|Berlaku untuk seluruh pejabat lembaga|Applies to all officials of the institution
+scope.head|Hanya pimpinan lembaga|Head of the institution only
+scope.individual|Khusus satu pejabat|One official only
+finding.achievement|Capaian|Achievement
+finding.weakness|Kelemahan|Weakness
+rs.lead|Catat seluruh pergantian dalam satu perombakan. Semua perubahan diterapkan sekaligus dan kursi yang ditinggalkan ditandai kosong.|Record every change in one reshuffle. All changes apply together, and seats left empty are marked vacant.
+rs.end|Mengakhiri jabatan|End a post
+rs.appoint|Mengangkat pejabat|Appoint an official
+rs.add_end|Tambah yang berhenti|Add a departure
+rs.add_appoint|Tambah yang diangkat|Add an appointment
+rs.new_person|Orang baru|New person
+rs.apply|Terapkan perombakan|Apply reshuffle
+rs.done|Perombakan diterapkan. {n} perubahan tercatat.|Reshuffle applied. {n} changes recorded.
+en.lead|Setiap data wajib memiliki sumber dan baru dipakai setelah diverifikasi orang lain.|Every entry needs a source and is used only after someone else verifies it.
+rv.lead|Bandingkan setiap data dengan sumbernya sebelum memverifikasi.|Check each entry against its source before verifying it.
+rv.search|Cari|Search
+rv.showing|Menampilkan {n} dari {total} data. Gunakan pencarian untuk mempersempit daftar.|Showing {n} of {total} items. Use the search to narrow the list.
+rv.type|Jenis data|Data type
+rv.reason|Tuliskan alasannya|State the reason
+rv.item|Data|Entry
+rv.by|Dimasukkan oleh {n}|Entered by {n}
+rv.verify|Verifikasi|Verify
+rv.reject|Tolak|Reject
+rv.withdraw|Tarik kembali|Withdraw
+rv.select|Pilih data ini|Select this entry
+rv.select_all|Pilih semua|Select all
+rv.verify_n|Verifikasi terpilih ({n})|Verify selected ({n})
+rv.verified_n|{n} data terverifikasi.|{n} entries verified.
+rv.rejected_n|{n} data ditolak.|{n} entries rejected.
+rv.empty|Tidak ada data dalam daftar ini.|Nothing in this list.
+ai.lead|Unggah laporan pemerintah, lalu biarkan sistem mengusulkan indikator beserta kutipan dan halamannya.|Upload government reports and let the system suggest indicators with quotes and page numbers.
+ai.choose|Pilih dokumen|Choose a document
+ai.upload|Unggah|Upload
+ai.uploaded|Dokumen tersimpan, {p} halaman terbaca.|Document stored, {p} pages read.
+ai.no_docs|Belum ada dokumen. Format yang diterima: PDF, DOCX, XLSX, CSV, dan TXT.|No documents yet. Accepted formats are PDF, DOCX, XLSX, CSV, and TXT.
+ai.file|Berkas|File
+ai.pages|Halaman|Pages
+ai.pending|Usulan menunggu|Pending suggestions
+ai.uploaded_at|Diunggah|Uploaded
+ai.doc_meta|{p} halaman, {kb} KB|{p} pages, {kb} KB
+ai.original|Unduh berkas asli|Download original
+ai.run|Analisis dokumen|Analyze document
+ai.running|Menganalisis|Analyzing
+ai.done|{e} mengusulkan {n} butir. {d} butir dibuang karena kutipannya tidak cocok.|{e} suggested {n} items. {d} were discarded because the quote did not match.
+ai.engine_claude|Claude|Claude
+ai.engine_rules|Pengekstrak bawaan|The built-in extractor
+ai.mode_claude|Analisis memakai Claude ({m}).|Analysis uses Claude ({m}).
+ai.mode_rules|Kunci API Claude belum dipasang. Analisis memakai pengekstrak bawaan yang mengenali indikator nasional baku.|No Claude API key is set. Analysis uses the built-in extractor, which recognizes standard national indicators.
+ai.suggestions|Usulan|Suggestions
+ai.none|Tidak ada usulan yang menunggu.|No pending suggestions.
+ai.accept|Terima|Accept
+ai.dismiss|Abaikan|Dismiss
+ai.accepted|Usulan menjadi bukti dan masuk antrean pemeriksaan.|The suggestion is now evidence in the review queue.
+ai.noted|Catatan ditandai sudah dibaca.|Marked as read.
+ai.dismissed|Usulan diabaikan.|Suggestion dismissed.
+ai.translate|Tulis terjemahan bahasa Inggris|Write the English translation
+ai.text|Teks yang terbaca|Extracted text
+ai.kind_indicator|Indikator|Indicator
+ai.kind_budget|Anggaran|Budget
+ai.kind_commitment|Komitmen|Commitment
+ai.kind_finding|Temuan|Finding
+ai.kind_inconsistency|Ketidaksesuaian|Inconsistency
+ai.kind_missing|Data yang belum ada|Missing data
+ai.kind_summary|Ringkasan|Summary
+imp.lead|Periksa berkas dahulu. Data baru ditulis bila seluruh baris lolos pemeriksaan.|Check the file first. Data is written only when every row passes.
+imp.template|Unduh templat Excel|Download Excel template
+imp.file|Berkas Excel atau CSV|Excel or CSV file
+imp.type|Jenis data (wajib untuk CSV)|Data type (required for CSV)
+imp.auto|Dari nama lembar|From sheet names
+imp.check|Periksa|Check
+imp.commit|Impor|Import
+imp.rows|{n} baris|{n} rows
+imp.ok|Semua baris lolos.|All rows passed.
+imp.errors|{n} masalah ditemukan.|{n} problems found.
+imp.sheet|Lembar|Sheet
+imp.row|Baris|Row
+imp.column|Kolom|Column
+imp.problem|Masalah|Problem
+imp.done|{n} baris diimpor dan masuk antrean pemeriksaan.|{n} rows imported and added to the review queue.
+as.lead|Hitung dari bukti terverifikasi, ajukan, setujui, lalu terbitkan. Penilaian yang sudah terbit tidak pernah ditimpa.|Calculate from verified evidence, submit, approve, then publish. Published assessments are never overwritten.
+as.compute|Hitung ulang|Recalculate
+as.computed|{created} baru, {updated} diperbarui, {unchanged} tidak berubah.|{created} new, {updated} updated, {unchanged} unchanged.
+as.submit_all|Ajukan semua ({n})|Submit all ({n})
+as.approve_all|Setujui semua ({n})|Approve all ({n})
+as.publish_all|Terbitkan semua ({n})|Publish all ({n})
+as.submit|Ajukan|Submit
+as.approve|Setujui|Approve
+as.publish|Terbitkan|Publish
+as.return|Kembalikan|Return
+as.did_submit|Penilaian diajukan.|Assessment submitted.
+as.did_approve|Penilaian disetujui.|Assessment approved.
+as.did_publish|Penilaian diterbitkan.|Assessment published.
+as.did_return|Penilaian dikembalikan.|Assessment returned.
+as.polish|Perhalus bahasa dengan AI|Refine wording with AI
+as.polished|Bahasa diperbarui dan angkanya tetap sama.|Wording updated and the figures are unchanged.
+as.empty|Belum ada penilaian untuk periode ini. Pilih Hitung ulang untuk memulai.|No assessments for this period. Choose Recalculate to begin.
+as.draft|Draf|Draft
+as.submitted|Diajukan|Submitted
+as.approved|Disetujui|Approved
+as.published|Terbit|Published
+as.returned|Dikembalikan|Returned
+as.rev|revisi {n}|revision {n}
+set.logo|Logo situs|Site logo
+set.logo_note|Bawaannya logo ICPM. Unggah hanya jika ingin menggantinya. Berkas disimpan persis seperti aslinya. Logo tampil di kepala situs, halaman masuk, laporan PDF, dan aplikasi Android. PNG, SVG, JPG, atau WebP, maksimal 2 MB.|The ICPM logo is the default. Upload one only to replace it. The file is stored exactly as supplied. It appears in the site header, sign-in page, PDF reports, and Android app. PNG, SVG, JPG, or WebP, up to 2 MB.
+set.logo_upload|Pasang logo|Install logo
+set.logo_saved|Logo terpasang.|Logo installed.
+set.rules|Aturan platform|Platform rules
+set.four_eyes|Wajib dua orang|Require two people
+set.four_eyes_note|Orang yang memasukkan data atau mengajukan penilaian tidak dapat memverifikasi atau menyetujuinya sendiri.|Whoever enters data or submits an assessment cannot verify or approve it.
+set.sample_enabled|Tampilkan peragaan data contoh|Show the sample data demonstration
+set.sample_enabled_note|Menampilkan tautan ke bagian fiktif di kaki halaman publik.|Shows a link to the fictional section in the public footer.
+set.show_pending|Tampilkan data dari antrean|Show data from the queue
+set.show_pending_note|Profil publik memuat data bersumber yang belum diperiksa administrator.|Public profiles include sourced data that an administrator has not checked yet.
+set.show_provisional|Tampilkan nilai otomatis|Show automatic scores
+set.show_provisional_note|Tahun dengan skema indikator publik langsung menampilkan nilai hasil hitungan tanpa menunggu persetujuan.|Years on the public-indicator scheme show the calculated score at once, without waiting for approval.
+scheme.core|Kerangka penuh|Full framework
+scheme.proxy|Skema proxy|Proxy scheme
+set.periods|Periode penilaian|Assessment periods
+set.add_period|Tambah periode|Add period
+set.users|Pengguna|Users
+set.last_login|Masuk terakhir|Last sign in
+set.disable|Nonaktifkan|Disable
+set.enable|Aktifkan|Enable
+set.add_user|Tambah pengguna|Add user
+set.user_added|Pengguna ditambahkan. Ia akan diminta mengganti kata sandi saat pertama masuk.|User added. They will be asked to change the password at first sign in.
+set.ai|Mesin AI|AI engine
+set.ai_note|Kunci API dipasang di server melalui variabel ANTHROPIC_API_KEY dan tidak pernah ditampilkan di sini.|The API key is set on the server through the ANTHROPIC_API_KEY variable and is never shown here.
+period.open|Terbuka|Open
+period.closed|Ditutup|Closed
+period.close|Tutup periode|Close period
+period.reopen|Buka kembali|Reopen
+role.admin|Administrator|Administrator
+role.analyst|Analis|Analyst
+role.verifier|Verifikator|Verifier
+role.admin_note|Mengelola semuanya|Manages everything
+role.analyst_note|Memasukkan data dan mengajukan penilaian|Enters data and submits assessments
+role.verifier_note|Memverifikasi, menyetujui, dan menerbitkan|Verifies, approves, and publishes
+au.lead|Setiap perubahan tersimpan permanen dan terkunci berantai. Catatan tidak dapat diubah atau dihapus.|Every change is stored permanently in a locked chain. Records cannot be edited or deleted.
+au.verify|Uji keutuhan|Check integrity
+au.ok|Rantai utuh. {n} catatan diperiksa.|Chain intact. {n} records checked.
+au.time|Waktu|Time
+au.user|Pengguna|User
+au.action|Tindakan|Action
+au.object|Objek|Object
+au.detail|Rincian|Details
+au.more|Muat catatan sebelumnya|Load earlier records
+act.login|Masuk|Signed in
+act.create|Membuat|Created
+act.update|Mengubah|Updated
+act.verify|Memverifikasi|Verified
+act.reject|Menolak|Rejected
+act.import|Mengimpor|Imported
+act.upload|Mengunggah|Uploaded
+act.enrich|Memuat data profil|Loaded profile data
+act.seed|Menyiapkan data awal|Loaded initial data
+act.compute|Menghitung penilaian|Calculated assessments
+act.submit|Mengajukan|Submitted
+act.approve|Menyetujui|Approved
+act.publish|Menerbitkan|Published
+act.return|Mengembalikan|Returned
+act.reshuffle|Mencatat perombakan|Recorded a reshuffle
+act.photo_upload|Mengunggah foto|Uploaded a photo
+act.photo_verify|Memverifikasi foto|Verified a photo
+act.photo_remove|Menghapus foto|Removed a photo
+act.logo_upload|Memasang logo|Installed the logo
+act.logo_remove|Menghapus logo|Removed the logo
+act.password_change|Mengganti kata sandi|Changed password
+act.ai_analyze|Menganalisis dokumen|Analyzed a document
+act.ai_accept|Menerima usulan|Accepted a suggestion
+act.ai_reject|Mengabaikan usulan|Dismissed a suggestion
+act.ai_polish|Memperhalus bahasa dengan AI|Refined wording with AI
+ent.users|pengguna|user
+ent.officials|pejabat|official
+ent.appointments|jabatan|appointment
+ent.indicator_values|nilai indikator|indicator value
+ent.official_facts|riwayat|profile fact
+ent.lhkpn|LHKPN|LHKPN
+ent.commitments|komitmen|commitment
+ent.findings|temuan|finding
+ent.documents|dokumen|document
+ent.ai_items|usulan|suggestion
+ent.assessments|penilaian|assessment
+ent.periods|periode|period
+ent.settings|pengaturan|setting
+ent.cabinet_events|peristiwa kabinet|cabinet event
+ent.import|impor|import
+ent.database|basis data|database
+f.email|Email|Email
+f.password|Kata sandi|Password
+f.current|Kata sandi sekarang|Current password
+f.next|Kata sandi baru|New password
+f.repeat|Ulangi kata sandi baru|Repeat new password
+f.name|Nama|Name
+f.role|Peran|Role
+f.name_id|Nama (Indonesia)|Name (Indonesian)
+f.name_en|Nama (Inggris)|Name (English)
+f.full_name|Nama lengkap|Full name
+f.institution_id|Lembaga|Institution
+f.official_id|Pejabat|Official
+f.appointment_id|Jabatan yang berakhir|Post that ends
+f.category|Jenis jabatan|Type of post
+f.title_id|Judul atau jabatan (Indonesia)|Title or post (Indonesian)
+f.title_en|Judul atau jabatan (Inggris)|Title or post (English)
+f.detail_id|Uraian (Indonesia)|Details (Indonesian)
+f.detail_en|Uraian (Inggris)|Details (English)
+f.reason_id|Alasan (Indonesia)|Reason (Indonesian)
+f.reason_en|Alasan (Inggris)|Reason (English)
+f.start_date|Tanggal mulai|Start date
+f.end_date|Tanggal selesai|End date
+f.event_date|Tanggal perombakan|Reshuffle date
+f.decree|Nomor Keppres|Decree number
+f.moves|Perubahan|Changes
+f.bio_id|Biografi (Indonesia)|Biography (Indonesian)
+f.bio_en|Biografi (Inggris)|Biography (English)
+f.party|Partai|Party
+f.roster_note_id|Catatan pemeriksaan (Indonesia)|Checking note (Indonesian)
+f.roster_note_en|Catatan pemeriksaan (Inggris)|Checking note (English)
+f.photo_source_url|Tautan sumber foto|Photo source link
+f.photo_credit|Kredit foto|Photo credit
+f.source_id|Sumber|Source
+f.source_title|Judul sumber|Source title
+f.source_publisher|Penerbit|Publisher
+f.source_url|Tautan|Link
+f.source_date|Tanggal terbit|Publication date
+f.source_kind|Jenis sumber|Source type
+f.period_id|Periode|Period
+f.indicator_id|Indikator|Indicator
+f.scope|Berlaku untuk|Applies to
+f.actual|Realisasi|Actual
+f.target|Target|Target
+f.baseline|Garis dasar|Baseline
+f.page|Halaman|Page
+f.quote|Kutipan persis|Exact quote
+f.kind|Jenis|Type
+f.organization|Institusi atau organisasi|Institution or organization
+f.degree|Gelar|Degree
+f.field|Bidang|Field
+f.year_start|Tahun mulai|Start year
+f.year_end|Tahun lulus atau selesai|Graduation or end year
+f.report_year|Tahun laporan|Report year
+f.report_date|Tanggal lapor|Filing date
+f.report_type|Jenis laporan|Report type
+f.land_buildings|Tanah dan bangunan (Rp)|Land and buildings (Rp)
+f.vehicles|Kendaraan (Rp)|Vehicles (Rp)
+f.other_movable|Harta bergerak lain (Rp)|Other movable assets (Rp)
+f.securities|Surat berharga (Rp)|Securities (Rp)
+f.cash|Kas dan setara kas (Rp)|Cash and equivalents (Rp)
+f.other_assets|Harta lain (Rp)|Other assets (Rp)
+f.total_assets|Total harta (Rp)|Total assets (Rp)
+f.net_reported|Kekayaan bersih menurut sumber (Rp)|Net wealth as reported (Rp)
+f.rounded|Angka dibulatkan|Rounded figure
+f.liabilities|Utang (Rp)|Liabilities (Rp)
+f.made_on|Tanggal dinyatakan|Date made
+f.due_on|Tenggat|Due date
+f.progress|Kemajuan|Progress
+f.text_id|Isi (Indonesia)|Text (Indonesian)
+f.text_en|Isi (Inggris)|Text (English)
+f.finding_kind|Jenis temuan|Finding type
+f.code|Kode|Code
+f.ids|Data|Entries
+f.note|Alasan|Reason
+f.status|Status|Status
+f.decision|Keputusan|Decision
+f.roster_checked_on|Susunan kabinet diperiksa pada|Cabinet membership checked on
+error.server_error|Terjadi gangguan. Coba lagi sebentar lagi.|Something went wrong. Please try again shortly.
+error.network|Server tidak dapat dihubungi. Periksa koneksi Anda.|The server cannot be reached. Check your connection.
+error.not_found|Halaman atau data tidak ditemukan|Page or record not found
+error.bad_request|Permintaan tidak dapat dibaca.|The request could not be read.
+error.rate_limited|Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.|Too many requests. Wait a moment and try again.
+error.preview_only|Bagian ini hanya berfungsi pada platform lengkap.|This part works only on the full platform.
+error.period_not_found|Periode tidak ditemukan.|Period not found.
+error.bad_dataset|Jenis data tidak dikenal.|Unknown dataset.
+error.bad_credentials|Email atau kata sandi salah.|Incorrect email or password.
+error.login_required|Sesi berakhir. Silakan masuk kembali.|Your session has ended. Please sign in again.
+error.bad_csrf|Sesi tidak cocok. Muat ulang halaman.|Session mismatch. Reload the page.
+error.forbidden|Peran Anda tidak memiliki izin untuk tindakan ini.|Your role does not allow this action.
+error.password_change_required|Ganti kata sandi terlebih dahulu.|Change your password first.
+error.password_too_short|Kata sandi minimal 12 karakter.|Passwords need at least 12 characters.
+error.four_eyes|Data ini Anda masukkan sendiri. Mintalah orang lain memverifikasinya.|You entered this yourself. Ask someone else to verify it.
+error.last_admin|Harus ada minimal satu administrator aktif.|At least one administrator must stay active.
+error.required|Isian wajib belum lengkap.|A required field is empty.
+error.unknown_value|Isian tidak dikenal.|Unknown value.
+error.not_a_number|Isian harus berupa angka.|The value must be a number.
+error.bad_date|Tanggal tidak valid. Gunakan format TTTT-BB-HH.|Invalid date. Use the format YYYY-MM-DD.
+error.bad_url|Tautan harus diawali http atau https.|Links must start with http or https.
+error.bad_email|Alamat email tidak valid.|Invalid email address.
+error.invalid_value|Isian tidak dapat disimpan. Periksa kembali.|The value cannot be saved. Please check it.
+error.already_exists|Data yang sama sudah ada.|The same record already exists.
+error.value_exists|Indikator ini sudah memiliki nilai terverifikasi. Tarik nilai lama lebih dahulu.|This indicator already has a verified value. Withdraw the old one first.
+error.nothing_to_change|Tidak ada yang diubah.|Nothing was changed.
+error.seat_taken|Kursi di {institution} masih terisi. Akhiri jabatan pejabat lama lebih dahulu.|The seat at {institution} is still filled. End the current holder's post first.
+error.period_closed|Periode ini sudah ditutup.|This period is closed.
+error.wrong_state|Tindakan ini tidak sesuai dengan status penilaian saat ini.|This action does not fit the current status of the assessment.
+error.evidence_changed|Bukti berubah setelah penilaian dihitung. Hitung ulang terlebih dahulu.|Evidence changed after the assessment was calculated. Recalculate first.
+error.file_required|Pilih berkas terlebih dahulu.|Choose a file first.
+error.file_too_large|Berkas terlalu besar.|The file is too large.
+error.unsupported_file_type|Format berkas tidak didukung.|This file format is not supported.
+error.unreadable_file|Berkas tidak dapat dibaca.|The file cannot be read.
+error.unreadable_image|Berkas gambar tidak dapat dibaca.|The image cannot be read.
+error.photo_too_small|Foto terlalu kecil ({width} x {height}). Minimal 400 x 500 piksel.|The photo is too small ({width} x {height}). At least 400 x 500 pixels are needed.
+error.photo_confirmation_required|Konfirmasi keaslian foto wajib dicentang.|Confirm that the photo is genuine.
+error.wikimedia_unreachable|Wikimedia tidak dapat dihubungi dari server ini. Coba lagi atau periksa koneksi internet server.|Wikimedia cannot be reached from this server. Try again or check the server's internet connection.
+error.license_not_free|Lisensi berkas ini ({license}) tidak bebas, jadi tidak dapat diambil.|The license of this file ({license}) is not free, so it cannot be imported.
+error.sample_photo_blocked|Tokoh fiktif tidak boleh memakai foto.|Fictional people cannot have a photo.
+error.document_exists|Dokumen ini sudah pernah diunggah.|This document has already been uploaded.
+error.document_has_no_text|Dokumen tidak memuat teks yang bisa dibaca. Kemungkinan hasil pindai.|The document has no readable text. It may be a scan.
+error.quote_not_verified|Kutipan tidak cocok dengan dokumen.|The quote does not match the document.
+error.already_reviewed|Usulan ini sudah ditinjau.|This suggestion has already been reviewed.
+error.import_type_required|Pilih jenis data untuk berkas CSV.|Choose a data type for CSV files.
+error.import_no_sheet|Tidak ada lembar yang dikenali. Gunakan templat.|No recognized sheet was found. Use the template.
+error.scope_mismatch|Cakupan dan pejabat tidak sesuai.|Scope and official do not match.
+error.sum_mismatch|Jumlah rincian tidak sama dengan total harta.|The breakdown does not add up to total assets.
+error.ai_unavailable|Layanan AI tidak merespons. Coba lagi nanti.|The AI service did not respond. Try again later.
+error.ai_truncated|Dokumen terlalu padat untuk satu kali analisis. Bagi menjadi beberapa berkas.|The document is too dense for one pass. Split it into smaller files.
+error.ai_bad_output|Hasil AI tidak dapat dibaca. Tidak ada data yang disimpan.|The AI output could not be read. Nothing was saved.
+error.ai_changed_figures|AI mengubah angka, sehingga hasilnya ditolak.|The AI altered a figure, so its text was rejected.
+error.ai_not_configured|Kunci API AI belum dipasang di server.|The AI API key is not set on the server.
+error.audit_broken|Rantai audit terputus pada catatan {id}.|The audit chain is broken at record {id}.
+app.offline|Mode luring. Data tersimpan {d}.|Offline mode. Data saved {d}.
+app.bundled|Data bawaan aplikasi, {d}. Hubungkan ke server untuk data terbaru.|Data bundled with the app, {d}. Connect to a server for the latest data.
+app.live|Tersambung. Data diperbarui {d}.|Connected. Data updated {d}.
+app.refresh|Muat ulang|Refresh
+app.more|Lainnya|More
+app.server|Alamat server|Server address
+app.server_note|Isi alamat situs ICPM Anda, misalnya https://icpm.contoh.id. Alamat http hanya diterima untuk jaringan lokal.|Enter the address of your ICPM site, for example https://icpm.example.org. Plain http is accepted only on a local network.
+app.connect|Simpan dan hubungkan|Save and connect
+app.connected|Berhasil tersambung.|Connected.
+app.insecure|Gunakan https untuk server di luar jaringan lokal.|Use https for servers outside your local network.
+app.bad_server|Alamat ini bukan server ICPM.|This address is not an ICPM server.
+app.view_sample|Lihat data contoh|View sample data
+app.view_official|Kembali ke data resmi|Return to official data
+app.filter|Saring|Filter
+app.about|Tentang|About
+app.report|Unduh laporan PDF|Download PDF report
+app.report_needs_server|Laporan PDF memerlukan sambungan ke server.|PDF reports need a server connection.
+app.no_browser|Tidak ada aplikasi untuk membuka tautan ini.|No app can open this link.
+app.back|Kembali|Back
+app.language|Bahasa|Language
+foot.name|2026 - Indonesia Cabinet Performance Monitor (ICPM)|2026 - Indonesia Cabinet Performance Monitor (ICPM)
+home.sky_axis|Nilai akhir|Overall score
+home.sky_list|Lihat semua K&L|See every institution
+home.sky_n|{n} K&L|{n} institutions
+home.sky_people|{n} pejabat|{n} officials
+home.trend|Tiga tahun, satu ukuran|Three years, one yardstick
+home.trend_note|Jumlah K&L di setiap kelas dari tahun ke tahun.|Number of institutions in each class, year by year.
+home.trend_median|Median {n}|Median {n}
+home.high|Lima nilai tertinggi|Five highest scores
+home.low|Lima nilai terendah|Five lowest scores
+sector.polkam|Politik dan Keamanan|Political and Security Affairs
+sector.hukum|Hukum, HAM, Imigrasi, dan Pemasyarakatan|Law, Human Rights, Immigration, and Corrections
+sector.ekonomi|Perekonomian|Economic Affairs
+sector.hilirisasi|Hilirisasi dan Energi|Downstream Industry and Energy
+sector.pmk|Pembangunan Manusia dan Kebudayaan|Human Development and Culture
+sector.infra|Infrastruktur dan Pembangunan Kewilayahan|Infrastructure and Regional Development
+sector.pm|Pemberdayaan Masyarakat|Community Empowerment
+sector.pangan|Pangan|Food Affairs
+sector.lainnya|Lainnya|Others
+profile.year_of|Data {y}|{y} data
+photo.unverified_admin|Belum diperiksa|Not checked yet
+rep.csv_note|Unduhan dibuat langsung di peramban.|Downloads are created in your browser.
+foot.source|Kode sumber|Source code
+home.institutions|K&L dinilai|Institutions scored
+home.median|Median nilai K&L|Median institution score
+home.sky_none|Belum ada K&L di kelas ini|No institution in this class yet

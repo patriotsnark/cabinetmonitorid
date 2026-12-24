@@ -1,0 +1,36 @@
+{
+  "name": "icpm-server",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "migrate": "node src/cli.js migrate",
+    "seed": "node src/cli.js seed",
+    "create-admin": "node src/cli.js create-admin",
+    "export": "node src/cli.js export",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "csv-parse": "^7.0.3",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.12.10",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "sharp": "^0.35.6"
+  },
+  "overrides": {
+    "uuid": "^11.1.1",
+    "unzipper": ">0.12.4"
+  }
+}

@@ -1,0 +1,32 @@
+# Run from this folder: docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: icpm
+      POSTGRES_DB: icpm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U icpm"], interval: 5s, timeout: 3s, retries: 20 }
+  app:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgres://icpm:${POSTGRES_PASSWORD}@db:5432/icpm
+      SECURE_COOKIES: ${SECURE_COOKIES:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      ICPM_ADMIN_EMAIL: ${ICPM_ADMIN_EMAIL:-}
+      ICPM_ADMIN_PASSWORD: ${ICPM_ADMIN_PASSWORD:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ICPM_AI_MODEL: ${ICPM_AI_MODEL:-claude-opus-5-6}
+    ports: ["${APP_BIND:-127.0.0.1}:8080:8080"]
+  caddy: # public HTTPS. Start with: docker compose --profile public up -d
+    image: caddy:2-alpine
+    profiles: [public]
+    restart: unless-stopped
+    environment: { DOMAIN: "${DOMAIN:-localhost}" }
+    ports: ["80:80", "443:443"]
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, caddy:/data]
+volumes: { db: {}, caddy: {} }

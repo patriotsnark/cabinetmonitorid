@@ -1,0 +1,21 @@
+# One-click server for the complete platform (website, administration, API) on render.com.
+# Free databases there expire after a limited time, so move to a paid plan before relying on it.
+databases:
+  - name: icpm-db
+    databaseName: icpm
+    plan: free
+services:
+  - type: web
+    name: icpm
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: icpm-db, property: connectionString }
+      - { key: SECURE_COOKIES, value: "true" }
+      - { key: TRUST_PROXY, value: "true" }
+      - { key: ICPM_ADMIN_EMAIL, sync: false }
+      - { key: ICPM_ADMIN_PASSWORD, sync: false }
