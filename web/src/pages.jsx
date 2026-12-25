@@ -293,7 +293,7 @@ export function CompareInstitutions() {
             {meta.criteria.map((c) => <tr key={c.code}><th scope="row">{f(c, 'name')} <span className="muted">{c.weight}%</span></th>{xs.map((x) => <td key={x.code}>{bar(part(x, c.code))}</td>)}<td className="med">{bar(mid((x) => part(x, c.code)))}</td></tr>)}
             {row(t('dir.sector'), (x) => t(`sector.${x.sector}`))}
             {row(t('cmp.cabinet_n'), (x) => <><b className="big">{x.os.length}</b><ul>{x.os.map((o) => <li key={o.slug}><Link to={`/kabinet/${o.slug}`}>{o.full_name}</Link></li>)}</ul></>)}
-            {row(t('cmp.staff'), (x) => (x.staff ? <><b className="big">{num(x.staff.count)}</b><span className="muted sub">{t('cmp.staff_asof', { d: d(x.staff.as_of) })}</span>{f(x.staff, 'note') && <span className="muted sub">{f(x.staff, 'note')}</span>}<Sources xs={[x.staff.source]} /></> : <NoData />))}
+            {row(t('cmp.staff'), (x) => (x.staff && !x.staff.count ? <span className="muted">{f(x.staff, 'note')}</span> : x.staff ? <><b className="big">{num(x.staff.count)}</b><span className="muted sub">{t('cmp.staff_asof', { d: d(x.staff.as_of) })}</span>{f(x.staff, 'note') && <span className="muted sub">{f(x.staff, 'note')}</span>}<Sources xs={[x.staff.source]} /></> : <NoData />))}
           </tbody></table></div><p className="muted small after">{t('cmp.staff_note')}</p></>}
     </div>
   );

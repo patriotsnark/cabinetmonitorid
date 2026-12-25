@@ -34,7 +34,7 @@ The site uses relative addresses, so it runs on any domain without code changes.
 
 ## Run the complete platform
 
-The administration area, the API, and live updates to the Android app need a server and a database. Use Docker on any machine (`DEPLOYMENT.md`), or connect this repository to render.com and choose **New > Blueprint**, which reads `render.yaml`. Fill in `ICPM_ADMIN_EMAIL` and `ICPM_ADMIN_PASSWORD` when asked, then change the password at first sign in.
+The administration area and the API need a server and a database. Use Docker on any machine (`DEPLOYMENT.md`), or connect this repository to render.com and choose **New > Blueprint**, which reads `render.yaml`. Fill in `ICPM_ADMIN_EMAIL` and `ICPM_ADMIN_PASSWORD` when asked, then change the password at first sign in.
 
 ## Never commit
 

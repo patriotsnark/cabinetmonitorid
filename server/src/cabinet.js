@@ -343,7 +343,7 @@ export async function meta(dataset) {
 
 export async function listInstitutions(dataset, period = null) {
   const rows = await q(`SELECT i.id, i.code, i.name_id, i.name_en, i.kind, i.sector, CASE WHEN i.emblem_asset_id IS NOT NULL THEN json_build_object('url', '/api/v1/emblems/' || i.emblem_asset_id, 'credit', i.emblem_credit, 'source_url', i.emblem_source_url) END AS emblem,
-      CASE WHEN i.staff IS NOT NULL THEN json_build_object('count', i.staff, 'as_of', i.staff_as_of, 'note_id', i.staff_note_id, 'note_en', i.staff_note_en, 'source', json_build_object('title', s.title, 'publisher', s.publisher, 'url', s.url, 'kind', s.kind)) END AS staff
+      CASE WHEN i.staff IS NOT NULL OR i.staff_note_id IS NOT NULL THEN json_build_object('count', i.staff, 'as_of', i.staff_as_of, 'note_id', i.staff_note_id, 'note_en', i.staff_note_en, 'source', CASE WHEN s.id IS NOT NULL THEN json_build_object('title', s.title, 'publisher', s.publisher, 'url', s.url, 'kind', s.kind) END) END AS staff
     FROM institutions i LEFT JOIN sources s ON s.id=i.staff_source_id WHERE i.dataset=$1 AND i.active ORDER BY i.id`, [dataset]);
   const by = period ? await institutionScores(period) : new Map();
   return rows.map(({ id, ...r }) => (by.get(id) ? { ...r, assessment: by.get(id) } : r));

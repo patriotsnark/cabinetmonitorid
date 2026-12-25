@@ -139,7 +139,7 @@ test('wealth, education and party never change a score', async () => {
 
 test('researched data loads once, stays unverified and is always labeled', async () => {
   assert.equal(await enrich(() => {}), false, 'second run does nothing');
-  const n = await one("SELECT (SELECT count(*) FROM lhkpn l JOIN officials o ON o.id=l.official_id WHERE o.dataset='official' AND l.net_reported IS NOT NULL) l, (SELECT count(*) FROM lhkpn WHERE source_id IS NULL) ns, (SELECT count(*) FROM officials WHERE dataset='official' AND bio_id IS NULL) nb, (SELECT count(*) FROM indicator_values v JOIN periods p ON p.id=v.period_id WHERE p.dataset='official' AND v.origin='seed' AND v.status<>'pending') vp"); assert.deepEqual([+n.l, +n.ns, +n.nb, +n.vp], [126, 0, 0, 0]);
+  const n = await one("SELECT (SELECT count(*) FROM lhkpn l JOIN officials o ON o.id=l.official_id WHERE o.dataset='official' AND l.net_reported IS NOT NULL) l, (SELECT count(*) FROM lhkpn WHERE source_id IS NULL) ns, (SELECT count(*) FROM officials WHERE dataset='official' AND bio_id IS NULL) nb, (SELECT count(*) FROM indicator_values v JOIN periods p ON p.id=v.period_id WHERE p.dataset='official' AND v.origin='seed' AND v.status<>'pending') vp"); assert.deepEqual([+n.l, +n.ns, +n.nb, +n.vp], [144, 0, 0, 0]);
   const d = (await get(`${V}/officials/meutya-viada-hafid`)).b;
   assert.equal(d.lhkpn[0].status, 'pending'); assert.ok(d.lhkpn[0].net_wealth > 0 && d.lhkpn[0].source.url); assert.equal(d.bio.status, 'pending');
   const names = (await get(`${V}/officials`)).b.items.map((x) => x.full_name); assert.ok(names.includes('Ariyo Windutomo') && names.includes('Syahganda Nainggolan') && !names.includes('Listyo Sigit Prabowo') && !names.includes('Muhammad Qodari'));
@@ -183,9 +183,9 @@ test('three years on one scheme, each read against its own results', async () =>
   assert.deepEqual(d.history.map((h) => h.code), ['2024', '2025', '2026']); assert.equal(d.history[2].overall, d.assessment.overall);
 });
 test('institutions carry aspect scores and sourced staff numbers for the comparison page', async () => {
-  const xs = (await get(`${V}/institutions?period=2025`)).b, k = xs.find((x) => x.code === 'kemenkeu'), withStaff = xs.filter((x) => x.staff);
+  const xs = (await get(`${V}/institutions?period=2025`)).b, k = xs.find((x) => x.code === 'kemenkeu'), withStaff = xs.filter((x) => x.staff?.count);
   assert.equal(Object.keys(k.assessment.criteria).length, 6); assert.equal(k.staff.count, 77826); assert.equal(k.staff.as_of, '2025-04-11');
-  assert.equal(withStaff.length, 55); assert.ok(withStaff.every((x) => x.staff.count > 0 && /^https:/.test(x.staff.source.url)));
+  assert.equal(withStaff.length, 56); assert.ok(xs.every((x) => x.staff && (x.staff.count || x.staff.note_id))); assert.ok(withStaff.every((x) => x.staff.count > 0 && /^https:/.test(x.staff.source.url)));
   const o = (await get(`${V}/overview?period=2025`)).b.criteria.find((c) => c.code === 'accountability'), v = xs.map((x) => x.assessment.criteria.accountability).sort((a, b) => a - b);
   assert.ok(Math.abs(o.median - (v[32] + v[33]) / 2) < 0.011); // one count per institution, the same median everywhere
   const snap = (await get(`${V}/snapshot`)).b; assert.equal(snap.institutions.length, 66);

@@ -736,23 +736,15 @@ error.ai_bad_output|Hasil AI tidak dapat dibaca. Tidak ada data yang disimpan.|T
 error.ai_changed_figures|AI mengubah angka, sehingga hasilnya ditolak.|The AI altered a figure, so its text was rejected.
 error.ai_not_configured|Kunci API AI belum dipasang di server.|The AI API key is not set on the server.
 error.audit_broken|Rantai audit terputus pada catatan {id}.|The audit chain is broken at record {id}.
-app.offline|Mode luring. Data tersimpan {d}.|Offline mode. Data saved {d}.
-app.bundled|Data bawaan aplikasi, {d}. Hubungkan ke server untuk data terbaru.|Data bundled with the app, {d}. Connect to a server for the latest data.
-app.live|Tersambung. Data diperbarui {d}.|Connected. Data updated {d}.
-app.refresh|Muat ulang|Refresh
+app.bundled|Data per {d}.|Data as of {d}.
+app.no_internet|Tidak ada koneksi internet.|No internet connection.
+app.downloading|Mengunduh laporan ke folder Download.|Downloading the report to your Download folder.
+app.saved|Laporan tersimpan di folder Download.|The report is saved in your Download folder.
+app.download_failed|Laporan gagal diunduh. Coba lagi sebentar lagi.|The report could not be downloaded. Please try again shortly.
 app.more|Lainnya|More
-app.server|Alamat server|Server address
-app.server_note|Isi alamat situs ICPM Anda, misalnya https://icpm.contoh.id. Alamat http hanya diterima untuk jaringan lokal.|Enter the address of your ICPM site, for example https://icpm.example.org. Plain http is accepted only on a local network.
-app.connect|Simpan dan hubungkan|Save and connect
-app.connected|Berhasil tersambung.|Connected.
-app.insecure|Gunakan https untuk server di luar jaringan lokal.|Use https for servers outside your local network.
-app.bad_server|Alamat ini bukan server ICPM.|This address is not an ICPM server.
-app.view_sample|Lihat data contoh|View sample data
-app.view_official|Kembali ke data resmi|Return to official data
 app.filter|Saring|Filter
 app.about|Tentang|About
 app.report|Unduh laporan PDF|Download PDF report
-app.report_needs_server|Laporan PDF memerlukan sambungan ke server.|PDF reports need a server connection.
 app.no_browser|Tidak ada aplikasi untuk membuka tautan ini.|No app can open this link.
 app.back|Kembali|Back
 app.language|Bahasa|Language

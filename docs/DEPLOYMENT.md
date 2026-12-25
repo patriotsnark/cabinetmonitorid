@@ -4,7 +4,7 @@ The public website alone can live on GitHub Pages at no cost. See `GITHUB.md`, o
 
 ## Option A. One computer or the office network
 
-Follow the quick start in `README.md`. To let phones on the same Wi-Fi connect, set `APP_BIND=0.0.0.0` in `.env`, restart, and use the computer's address, for example `http://192.168.1.20:8080`.
+Follow the quick start in `README.md`. To open the site from phones on the same Wi-Fi, set `APP_BIND=0.0.0.0` in `.env`, restart, and use the computer's address, for example `http://192.168.1.20:8080`.
 
 ## Option B. Public site with HTTPS
 
@@ -58,7 +58,7 @@ Run the backup daily and keep a copy elsewhere.
 
 ## Android
 
-Install `ICPM-1.5.0.apk` on Android 8.0 or newer. Allow installation from the file manager when asked. The app opens with data bundled on 25 December 2026. Under **Lainnya**, enter your server address to receive live data and photos.
+Install `ICPM-1.5.1.apk` on Android 8.0 or newer. Allow installation from the file manager when asked. The app opens with data bundled on 25 December 2026. Reports download straight from the public website, whose address is the `site` text in `android/res/values/values.xml`. New data reaches the app with a new APK.
 
 To rebuild it, for example with another launcher icon:
 

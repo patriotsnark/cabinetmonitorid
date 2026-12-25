@@ -16,6 +16,7 @@ import * as X from '../data/proxy.js';
 import * as K from '../data/critical.js';
 import * as Y from '../data/years.js';
 import * as S from '../data/staff.js';
+import * as L from '../data/wealth.js';
 import { oxford } from '../data/oxford.js';
 import { titleCase } from '../../shared/i18n/titlecase.mjs';
 
@@ -135,13 +136,22 @@ export async function enrich(log = console.log) {
   return true;
 }
 
-/** Version 5: number of civil servants at each institution, for the comparison page. A figure an administrator entered stays. */
+/** Versions 5 and 6: civil servants at each institution, and LHKPN figures that were still missing. What an administrator entered stays. */
 async function enrichStaff() {
   await tx(async (t) => {
     const src = {};
     for (const [k, s] of Object.entries(S.sources)) src[k] = (await t.one('SELECT id FROM sources WHERE url=$1 ORDER BY id LIMIT 1', [s.url]))?.id ?? (await t.one(`INSERT INTO sources (${Object.keys(s).join(',')},accessed_at) VALUES (${Object.keys(s).map((_, i) => `$${i + 1}`).join(',')},$${Object.keys(s).length + 1}) RETURNING id`, [...Object.values(s), '2026-12-25'])).id;
     for (const [code, n, s, d] of S.staff) await t.q("UPDATE institutions SET staff=$2, staff_as_of=$3, staff_note_id=$4, staff_note_en=$5, staff_source_id=$6 WHERE code=$1 AND dataset='official' AND staff IS NULL", [code, n, d, ...(S.notes[code] ?? [null, null]), src[s]]);
-    await audit(t, null, 'enrich', 'database', null, null, { version: S.VERSION, staff: S.staff.length });
+    for (const [code, [id, en]] of Object.entries(S.absent)) await t.q("UPDATE institutions SET staff_note_id=$2, staff_note_en=$3 WHERE code=$1 AND dataset='official' AND staff IS NULL AND staff_note_id IS NULL", [code, id, en]);
+    const off = new Map((await t.q("SELECT id, full_name FROM officials WHERE dataset='official'")).map((o) => [o.full_name, o.id]));
+    for (const x of L.wealth) {
+      if (!off.has(x.name)) throw new Error(`unknown official in wealth.js: ${x.name}`);
+      if (await t.one('SELECT 1 FROM lhkpn WHERE official_id=$1 AND report_year=$2', [off.get(x.name), x.year])) continue;
+      const [title, publisher, url, published] = L.sources[x.source];
+      const sid = (await t.one('SELECT id FROM sources WHERE url=$1 ORDER BY id LIMIT 1', [url]))?.id ?? (await t.one("INSERT INTO sources (title,publisher,url,kind,published_at,accessed_at) VALUES ($1,$2,$3,'media',$4,'2026-12-25') RETURNING id", [title, publisher, url, published])).id;
+      await t.q('INSERT INTO lhkpn (official_id,report_year,report_date,net_reported,rounded,source_id) VALUES ($1,$2,$3,$4,false,$5)', [off.get(x.name), x.year, x.date, x.net, sid]);
+    }
+    await audit(t, null, 'enrich', 'database', null, null, { version: S.VERSION, staff: S.staff.length, lhkpn: L.wealth.length });
   });
 }
 

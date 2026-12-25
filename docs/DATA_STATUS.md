@@ -80,7 +80,11 @@ These notes are visible to administrators only.
 
 ## Staff numbers
 
-The page **Bandingkan > K&L** shows the number of civil servants (ASN) at 55 of the 66 institutions. 54 figures come from the annex to BKN letter 6177/B-SI.02.01/SD/E/2025 of 11 April 2025, and the National Nutrition Agency uses the figure its head gave on 20 January 2026. BKN lists Marine Affairs and Fisheries, Transportation, and Communication and Digital Affairs twice, so the larger row is used and the page says so. Eleven institutions have no figure. The number is context and never enters a score. The data sits in `server/data/staff.js`.
+The page **Bandingkan > K&L** shows the number of civil servants (ASN) at 56 of the 66 institutions. 54 figures come from the annex to BKN letter 6177/B-SI.02.01/SD/E/2025 of 11 April 2025, and the National Nutrition Agency uses the figure its head gave on 20 January 2026. The Ministry of Hajj and Umrah uses the 3,935 staff moved from the Ministry of Religious Affairs by 10 March 2026. BKN lists Marine Affairs and Fisheries, Transportation, and Communication and Digital Affairs twice, so the larger row is used and the page says so. Ten institutions have no figure, and the page gives the reason instead. The number is context and never enters a score. The data sits in `server/data/staff.js`.
+
+## LHKPN added on 25 December 2026
+
+`server/data/wealth.js` adds 18 reports for 17 officials who had none. Ten serving officials still have no figure: Syahganda Nainggolan, Drajad Hari Wibowo, Richard Taruli Horja Tampubolon, Yusuf Jauhari, M. Maulana Bungaran, Nurkholisoh Ibnu Aman, Fauzan, Benjamin Paulus Octavianus, Agus Jabo Priyono, and Dahnil Anzar Simanjuntak. For Mohammad Jumhur Hidayat the 2007 report is used, because the 2014 file could not be opened and detikcom shows a negative total for it.
 
 ## Fictional
 

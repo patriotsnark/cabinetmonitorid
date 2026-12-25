@@ -1,14 +1,16 @@
 // Civil servants (ASN, meaning PNS and PPPK) at each institution. Context only, never part of a score.
-// Institutions that are missing here have no published figure: they are new, or keep their staff under another institution.
-export const VERSION = 5;
+// Institutions without a published figure are in `absent`, with the reason the comparison page shows instead.
+export const VERSION = 6;
 export const sources = {
   bkn: { title: 'Surat Deputi BKN Nomor 6177/B-SI.02.01/SD/E/2025, Lampiran Jumlah Pegawai per Instansi (salinan di Scribd)', publisher: 'Badan Kepegawaian Negara', url: 'https://www.scribd.com/document/849962917/Instansi-Progres-Penerapan-Multi-Factor-Authentication-MFA', kind: 'official', published_at: '2025-04-11' },
+  haji: { title: 'Ditjen Haji Kemenag Bubar, 3.935 ASN Dialihkan ke Kemenhaj', publisher: 'Tirto', url: 'https://tirto.id/ditjen-haji-kemenag-bubar-3935-asn-dialihkan-ke-kemenhaj-hswj', kind: 'media', published_at: '2026-03-12' },
   bgn: { title: 'Sebanyak 32 Ribu Pegawai BGN Bakal Jadi PPPK Mulai 1 Februari 2026', publisher: 'Republika', url: 'https://news.republika.co.id/berita/t9746z348/sebanyak-32-ribu-pegawai-bgn-bakal-jadi-pppk-mulai-1-februari-2026', kind: 'media', published_at: '2026-01-20' },
 };
 const twice = (n) => [`BKN mencantumkan nama ini dua kali. Angka yang dipakai adalah yang lebih besar, baris satunya berisi ${n}.`, `BKN lists this name twice. The larger figure is used, the other row shows ${n.replace('.', ',')}.`];
 const was = (a, b) => [`Tercatat di BKN dengan nama lama, ${a}.`, `Listed by BKN under its former name, ${b}.`];
 const join = (...xs) => [xs.map((x) => x[0]).join(' '), xs.map((x) => x[1]).join(' ')];
 export const notes = {
+  kemenhaj: ['ASN yang dialihkan dari Kementerian Agama. Pegawai pindahan dari instansi lain belum termasuk.', 'Civil servants moved from the Ministry of Religious Affairs. Transfers from other institutions are not included.'],
   kkp: twice('4.540'), kemenhub: twice('1.085'),
   komdigi: join(was('Kementerian Komunikasi dan Informatika', 'the Ministry of Communication and Informatics'), twice('3.003')),
   bkkbn: was('Badan Kependudukan dan Keluarga Berencana Nasional', 'the National Population and Family Planning Agency'),
@@ -74,4 +76,7 @@ bpkp|5817
 kemenkeu|77826
 bpbumn|517
 menko-pm|36
-bgn|2080|bgn|2026-01-20`.split('\n').map((l) => { const [code, n, s = 'bkn', d = '2025-04-11'] = l.split('|'); return [code, Number(n), s, d]; });
+bgn|2080|bgn|2026-01-20
+kemenhaj|3935|haji|2026-03-10`.split('\n').map((l) => { const [code, n, s = 'bkn', d = '2025-04-11'] = l.split('|'); return [code, Number(n), s, d]; });
+const later = ['Dibentuk setelah daftar pegawai BKN April 2025 terbit.', 'Formed after the April 2025 staff list of BKN.'], unlisted = ['Tidak tercantum dalam daftar pegawai BKN.', 'Not in the staff list of BKN.'];
+export const absent = { 'menko-hilirisasi': later, bran: later, bakom: later, pantura: later, bin: unlisted, ksp: unlisted, setkab: unlisted, den: unlisted, barantin: unlisted, tni: ['ASN di lingkungan TNI tercatat di Kementerian Pertahanan.', 'Civil servants in the armed forces are counted under the Ministry of Defense.'] };
