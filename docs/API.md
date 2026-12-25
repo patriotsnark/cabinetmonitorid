@@ -11,7 +11,7 @@ Base path `/api/v1`. Public endpoints need no key and allow 600 requests a minut
 | `GET /officials/{slug}?period=` | Full profile, assessment, evidence, and history |
 | `GET /compare?slugs=a,b&period=` | Up to four profiles |
 | `GET /events?dataset=` | Reshuffle timeline |
-| `GET /institutions?period=`, `GET /institutions/{code}/indicators` | Indicators adapted to one institution |
+| `GET /institutions?period=`, `GET /institutions/{code}/indicators` | Institutions with total score, score per aspect (`assessment.criteria`), and number of civil servants (`staff`), plus indicators adapted to one institution |
 | `GET /reports/official/{slug}.pdf`, `/reports/cabinet.pdf`, `/reports/scores.csv`, `/reports/scores.xlsx` | Reports. Add `lang=id` or `lang=en` |
 | `GET /photos/{id}`, `/emblems/{id}`, `/brand/logo`, `/brand/logo.png` | Images |
 | `GET /snapshot?dataset=` | One file for the Android app |

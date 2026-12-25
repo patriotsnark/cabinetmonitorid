@@ -253,12 +253,34 @@ reason.criterion_coverage|{criterion}: cakupan bukti baru {coverage} persen.|{cr
 reason.tenure|Masa jabatan {days} hari dalam periode ini, sedangkan syarat minimum {required} hari.|{days} days in office during this period, while the minimum is {required} days.
 reason.tenure_unknown|Tanggal mulai menjabat belum diketahui.|The start date in office is not yet known.
 cmp.title|Bandingkan pejabat|Compare officials
-cmp.lead|Pilih sampai empat orang. Semua dinilai dengan kerangka yang sama, tetapi tugas dan masa jabatan mereka dapat berbeda.|Choose up to four people. All are assessed with the same framework, though their mandates and time in office may differ.
+cmp.lead|Pilih sampai {n} pejabat untuk melihat pendidikan, karier, partai, dan kekayaan mereka berdampingan.|Choose up to {n} officials to see their education, careers, parties, and wealth side by side.
 cmp.add|Tambah pejabat|Add an official
 cmp.choose|Pilih|Choose
-cmp.full|Sudah empat orang|Four already selected
+cmp.full|Sudah {n} pejabat|{n} already selected
 cmp.empty|Pilih seorang pejabat untuk mulai membandingkan.|Choose an official to start comparing.
 cmp.remove|Hapus|Remove
+cmp.tab_officials|Pejabat|Officials
+cmp.tab_inst|K&L|Institutions
+cmp.tabs|Pilih yang dibandingkan|What to compare
+cmp.none|Belum ada data|No data yet
+cmp.score|Nilai institusi|Institution score
+cmp.score_note|Yang dinilai adalah institusinya, bukan pribadi pejabatnya. Pendidikan, karier, partai, dan kekayaan tidak memengaruhi nilai.|The score belongs to the institution, not to the person. Education, career, party, and wealth do not affect it.
+cmp.institution|Institusi|Institution
+cmp.report|Laporan tahun {y}|{y} report
+cmp.search_official|Cari nama atau jabatan|Search name or position
+cmp.search_inst|Cari kementerian atau lembaga|Search ministry or agency
+cmp.inst_title|Bandingkan K&L|Compare institutions
+cmp.inst_lead|Pilih sampai {n} kementerian atau lembaga untuk membandingkan nilai total, nilai setiap aspek, dan jumlah orangnya.|Choose up to {n} ministries or agencies to compare the total score, each aspect, and the number of people.
+cmp.inst_add|Tambah K&L|Add an institution
+cmp.inst_full|Sudah {n} K&L|{n} already selected
+cmp.inst_empty|Pilih satu K&L untuk mulai membandingkan.|Choose an institution to start comparing.
+cmp.total|Nilai total|Total score
+cmp.median|Median semua K&L|Median of all institutions
+cmp.cabinet_n|Jumlah pejabat kabinet|Cabinet officials
+cmp.staff|Jumlah pegawai ASN|Civil servants (ASN)
+cmp.staff_asof|Per {d}|As of {d}
+cmp.staff_note|Jumlah pegawai hanya mencakup ASN, yaitu PNS dan PPPK. Angka ini hanya konteks dan tidak memengaruhi nilai.|Staff numbers cover civil servants (ASN) only, meaning PNS and PPPK. They are context and do not affect the score.
+cmp.open_inst|Bandingkan K&L|Compare institutions
 chg.title|Perombakan kabinet|Cabinet reshuffles
 chg.lead|Kronologi pergantian jabatan sejak Oktober 2024, dengan sumber untuk setiap perubahan.|A timeline of changes since October 2024, with a source for each one.
 chg.none|Belum ada perubahan yang tercatat.|No changes on record.

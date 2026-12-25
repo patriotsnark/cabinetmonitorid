@@ -78,9 +78,13 @@ These notes are visible to administrators only.
 - Institutions are grouped by coordinating ministry after Presidential Regulation 139 of 2024. Energy, Investment, Industry, and BP BUMN follow the coordinating ministry formed in October 2026. Bodies the regulation does not assign, including the Ministry of Hajj, are under Others.
 - The ICPM logo is original. Its source is `shared/brand/build.py`.
 
+## Staff numbers
+
+The page **Bandingkan > K&L** shows the number of civil servants (ASN) at 55 of the 66 institutions. 54 figures come from the annex to BKN letter 6177/B-SI.02.01/SD/E/2025 of 11 April 2025, and the National Nutrition Agency uses the figure its head gave on 20 January 2026. BKN lists Marine Affairs and Fisheries, Transportation, and Communication and Digital Affairs twice, so the larger row is used and the page says so. Eleven institutions have no figure. The number is context and never enters a score. The data sits in `server/data/staff.js`.
+
 ## Fictional
 
-The section at `/contoh` has eight invented people in invented ministries. It exists to show how scores, evidence, and history look. Its data is stored under a separate dataset, carries a permanent yellow banner, and never mixes with official totals. An administrator can hide the link to it.
+The section at `/contoh` has eight invented people in invented ministries. It exists to show how scores, evidence, and history look. Its data is stored under a separate dataset, carries a permanent yellow banner, and never mixes with official totals. An administrator can hide the link to it. The public static site and the Android app leave it out completely, so it exists only on a server install.
 
 ## Indicators to confirm
 

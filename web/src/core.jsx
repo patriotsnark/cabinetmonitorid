@@ -5,6 +5,9 @@ import { Link as RLink, useLocation } from 'react-router-dom';
 import idDict from '@i18n/id.json';
 import enDict from '@i18n/en.json';
 
+// 69.99 is Below Expectations, so one decimal must read 69.9 and not 70.0.
+export const keepClass = (v) => { const up = [60, 70, 80, 90].find((b) => v < b && v >= b - 0.05); return up ? up - 0.1 : v; };
+
 const DICT = { id: idDict, en: enDict };
 const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
@@ -62,7 +65,7 @@ export function AppProvider({ children }) {
       period: periods[dataset] ?? m?.current_period, setPeriod: (c) => setPeriods((x) => ({ ...x, [dataset]: c })),
       p: (path) => (sample ? `/contoh${path === '/' ? '' : path}` : path),
       f: (o, key) => o?.[`${key}_${lang}`] ?? '',
-      n: (v, d = 2) => (v === null || v === undefined ? '\u2013' : Number(v).toLocaleString(loc_, { minimumFractionDigits: d, maximumFractionDigits: d })),
+      n: (v, d = 2) => (v === null || v === undefined ? '\u2013' : (d === 1 ? keepClass(Number(v)) : Number(v)).toLocaleString(loc_, { minimumFractionDigits: d, maximumFractionDigits: d })),
       num: (v) => (v === null || v === undefined ? '\u2013' : Number(v).toLocaleString(loc_, { maximumFractionDigits: 2 })),
       d: (v, o = { day: 'numeric', month: 'short', year: 'numeric' }) => (v ? new Date(v).toLocaleDateString(loc_, { timeZone: 'Asia/Jakarta', ...o }) : t('common.unknown')),
       dt: (v) => (v ? new Date(v).toLocaleString(loc_, { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '\u2013'),

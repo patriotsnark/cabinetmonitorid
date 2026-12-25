@@ -100,7 +100,7 @@ export async function institutionScores(period) {
   const f = await frame(period.scheme, period.code), vals = await q("SELECT * FROM indicator_values WHERE period_id=$1 AND scope='all' AND status IN ('verified','pending') ORDER BY status='verified', id", [period.id]);
   return new Map([...Map.groupBy(vals, (v) => v.institution_id)].map(([id, vs]) => {
     const r = assess({ criteria: f.criteria, indicators: f.forInstitution(id), values: new Map(vs.map((v) => [v.indicator_id, v])), tenureDays: 0, rules: rulesFor(period.scheme) });
-    return [id, r.overall === null ? null : { overall: r.overall, classification: r.classification, completeness: r.completeness, provisional: true }];
+    return [id, r.overall === null ? null : { overall: r.overall, classification: r.classification, completeness: r.completeness, provisional: true, criteria: Object.fromEntries(r.criteria.map((c) => [c.code, c.score])) }];
   }));
 }
 
@@ -279,8 +279,9 @@ function highlights(r, defs, vals, medians) {
 const mid = (xs) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) * 50) / 100; };
 /** Median of each aspect across institutions, so that large ministries do not count several times. */
 async function criterionMedians(period, f) {
-  const seen = new Map(); for (const r of (await provisional(period, f)).values()) if (!seen.has(r.institution_id)) seen.set(r.institution_id, r);
-  return new Map(f.criteria.map((c) => [c.code, mid([...seen.values()].map((r) => r.criteria.find((x) => x.code === c.code)?.score).filter((x) => x !== null && x !== undefined))]));
+  // Every institution counts once, also one led by an official whose main post is elsewhere.
+  const all = [...(await institutionScores(period)).values()].filter(Boolean);
+  return new Map(f.criteria.map((c) => [c.code, mid(all.map((r) => r.criteria[c.code]).filter((x) => x !== null && x !== undefined))]));
 }
 
 /** Institutions by class for every year, one count per institution that has a serving official. */
@@ -341,7 +342,9 @@ export async function meta(dataset) {
 }
 
 export async function listInstitutions(dataset, period = null) {
-  const rows = await q("SELECT id, code, name_id, name_en, kind, sector, CASE WHEN emblem_asset_id IS NOT NULL THEN json_build_object('url', '/api/v1/emblems/' || emblem_asset_id, 'credit', emblem_credit, 'source_url', emblem_source_url) END AS emblem FROM institutions WHERE dataset=$1 AND active ORDER BY id", [dataset]);
+  const rows = await q(`SELECT i.id, i.code, i.name_id, i.name_en, i.kind, i.sector, CASE WHEN i.emblem_asset_id IS NOT NULL THEN json_build_object('url', '/api/v1/emblems/' || i.emblem_asset_id, 'credit', i.emblem_credit, 'source_url', i.emblem_source_url) END AS emblem,
+      CASE WHEN i.staff IS NOT NULL THEN json_build_object('count', i.staff, 'as_of', i.staff_as_of, 'note_id', i.staff_note_id, 'note_en', i.staff_note_en, 'source', json_build_object('title', s.title, 'publisher', s.publisher, 'url', s.url, 'kind', s.kind)) END AS staff
+    FROM institutions i LEFT JOIN sources s ON s.id=i.staff_source_id WHERE i.dataset=$1 AND i.active ORDER BY i.id`, [dataset]);
   const by = period ? await institutionScores(period) : new Map();
   return rows.map(({ id, ...r }) => (by.get(id) ? { ...r, assessment: by.get(id) } : r));
 }

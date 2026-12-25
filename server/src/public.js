@@ -57,6 +57,6 @@ export default async function (app) {
     const list = await listOfficials({ dataset: d, period });
     const details = {};
     for (const r of list) details[r.slug] = await officialDetail(r.slug, period.code);
-    return { generated_at: new Date().toISOString(), meta: await meta(d), overview: await overview(d, period), officials: list, details, former: await listOfficials({ dataset: d, period, status: 'former' }), events: await events(d) };
+    return { generated_at: new Date().toISOString(), meta: await meta(d), overview: await overview(d, period), officials: list, details, former: await listOfficials({ dataset: d, period, status: 'former' }), events: await events(d), institutions: await listInstitutions(d, period) };
   });
 }

@@ -15,6 +15,7 @@ import * as W from '../data/wikipedia.js';
 import * as X from '../data/proxy.js';
 import * as K from '../data/critical.js';
 import * as Y from '../data/years.js';
+import * as S from '../data/staff.js';
 import { oxford } from '../data/oxford.js';
 import { titleCase } from '../../shared/i18n/titlecase.mjs';
 
@@ -99,7 +100,7 @@ async function titleNames(t) {
 /** Loads the researched profile data once per version, on new and existing installations alike. */
 export async function enrich(log = console.log) {
   const have = (await one("SELECT value FROM settings WHERE key='profile_data_version'"))?.value ?? 0;
-  if (have >= Y.VERSION) return false;
+  if (have >= S.VERSION) return false;
   if (have < P.VERSION) await tx(async (t) => {
     const ins = (table, o) => t.one(`INSERT INTO ${table} (${Object.keys(o).join(',')}) VALUES (${Object.keys(o).map((_, i) => `$${i + 1}`).join(',')}) RETURNING *`, Object.values(o));
     await titleNames(t);
@@ -128,9 +129,20 @@ export async function enrich(log = console.log) {
   await enrichProxy();
   await enrichCritical();
   await enrichYears();
-  await q("UPDATE settings SET value=$1 WHERE key='profile_data_version'", [JSON.stringify(Y.VERSION)]);
+  await enrichStaff();
+  await q("UPDATE settings SET value=$1 WHERE key='profile_data_version'", [JSON.stringify(S.VERSION)]);
   log('profile data loaded');
   return true;
+}
+
+/** Version 5: number of civil servants at each institution, for the comparison page. A figure an administrator entered stays. */
+async function enrichStaff() {
+  await tx(async (t) => {
+    const src = {};
+    for (const [k, s] of Object.entries(S.sources)) src[k] = (await t.one('SELECT id FROM sources WHERE url=$1 ORDER BY id LIMIT 1', [s.url]))?.id ?? (await t.one(`INSERT INTO sources (${Object.keys(s).join(',')},accessed_at) VALUES (${Object.keys(s).map((_, i) => `$${i + 1}`).join(',')},$${Object.keys(s).length + 1}) RETURNING id`, [...Object.values(s), '2026-12-25'])).id;
+    for (const [code, n, s, d] of S.staff) await t.q("UPDATE institutions SET staff=$2, staff_as_of=$3, staff_note_id=$4, staff_note_en=$5, staff_source_id=$6 WHERE code=$1 AND dataset='official' AND staff IS NULL", [code, n, d, ...(S.notes[code] ?? [null, null]), src[s]]);
+    await audit(t, null, 'enrich', 'database', null, null, { version: S.VERSION, staff: S.staff.length });
+  });
 }
 
 /** Version 2: proxy indicators for every institution, two corrected seats, education, and careers from Wikipedia. */

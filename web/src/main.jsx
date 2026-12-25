@@ -7,7 +7,7 @@ import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/source-serif-4/latin-600.css';
 import './styles.css';
 import { AppProvider, useApp, Status, Logo, LangSwitch } from './core.jsx';
-import { Home, Institutions, Directory, Profile, Compare, Changes, Methodology, Reports } from './pages.jsx';
+import { Home, Institutions, Directory, Profile, Compare, CompareInstitutions, Changes, Methodology, Reports } from './pages.jsx';
 const Admin = __STATIC__ ? () => null : lazy(() => import('./admin.jsx'));
 
 function Shell() {
@@ -31,7 +31,7 @@ function Shell() {
   );
 }
 function NotFound() { const { t, p } = useApp(); return <div className="wrap"><div className="head"><div><h1>{t('error.not_found')}</h1><p><RLink to={p('/')}>{t('nav.overview')}</RLink></p></div></div></div>; }
-const pages = <><Route index element={<Home />} /><Route path="kabinet" element={<Directory />} /><Route path="kabinet/:slug" element={<Profile />} /><Route path="institusi" element={<Institutions />} /><Route path="bandingkan" element={<Compare />} /><Route path="perombakan" element={<Changes />} /><Route path="metodologi" element={<Methodology />} /><Route path="laporan" element={<Reports />} /></>;
+const pages = <><Route index element={<Home />} /><Route path="kabinet" element={<Directory />} /><Route path="kabinet/:slug" element={<Profile />} /><Route path="institusi" element={<Institutions />} /><Route path="bandingkan" element={<Compare />} /><Route path="bandingkan/institusi" element={<CompareInstitutions />} /><Route path="perombakan" element={<Changes />} /><Route path="metodologi" element={<Methodology />} /><Route path="laporan" element={<Reports />} /></>;
 // A plain host cannot rewrite addresses, so the static site keeps its routes after the hash.
 const Router = __PREVIEW__ ? MemoryRouter : __STATIC__ ? HashRouter : BrowserRouter;
 createRoot(document.getElementById('root')).render(

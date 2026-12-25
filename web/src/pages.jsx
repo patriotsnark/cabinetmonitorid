@@ -104,7 +104,7 @@ export function Directory() {
 }
 
 const tone = (v, bands) => (v === null || v === undefined ? 'blue' : bands.find((b) => v >= b.min)?.code ?? 'blue');
-const rupiah = (v, lang) => (v === null || v === undefined ? '\u2013' : `Rp ${Number(v).toLocaleString(lang === 'id' ? 'id-ID' : 'en-GB')}`);
+const rupiah = (v, lang) => (v === null || v === undefined ? '\u2013' : `Rp\u00a0${Number(v).toLocaleString(lang === 'id' ? 'id-ID' : 'en-GB')}`);
 const reportUrl = (path, q) => (__STATIC__ ? `reports/${q.period}/${q.lang}/${path}` : `/api/v1/reports/${path}?${qs(q)}`);
 export const actualText = (i, v, lang, num) => (i.method === 'scale' ? i.params.levels.find((l) => l.value === v)?.[lang] ?? num(v) : num(v));
 
@@ -192,7 +192,7 @@ export function Institutions() {
   const groups = grouped ? SECTORS.map((c) => [c, rows.filter((x) => x.sector === c)]).filter(([, xs]) => xs.length) : [['all', rows]];
   return (
     <div className="wrap">
-      <div className="head bleed t-ink"><div><h1>{t('inst.title')}</h1><p>{t('inst.lead')}</p></div><PeriodSelect /></div>
+      <div className="head bleed t-ink"><div><h1>{t('inst.title')}</h1><p>{t('inst.lead')}</p><p style={{ marginTop: 16 }}><Link className="btn" to="/bandingkan/institusi">{t('cmp.open_inst')}</Link></p></div><PeriodSelect /></div>
       <div className="filters">
         <label className="field grow"><span>{t('common.search')}</span><input type="search" value={g('q')} onChange={(e) => set('q', e.target.value)} placeholder={t('inst.search_ph')} /></label>
         <label className="field"><span>{t('dir.sector')}</span><select value={g('sector')} onChange={(e) => set('sector', e.target.value)}><option value="">{t('common.all')}</option>{SECTORS.map((c) => <option key={c} value={c}>{t(`sector.${c}`)}</option>)}</select></label>
@@ -208,41 +208,96 @@ export function Institutions() {
   );
 }
 
+const MAX = 4;
+const fmtId = (sp) => (sp.get('s') ?? '').split(',').filter(Boolean).slice(0, MAX);
+const NoData = () => { const { t } = useApp(); return <span className="muted">{t('cmp.none')}</span>; };
+/** Each source once, by the name of its publisher. */
+const Sources = ({ xs }) => { const u = [...new Map(xs.filter((s) => s?.url).map((s) => [s.url, s])).values()]; return u.length > 0 && <p className="src">{u.map((s, i) => <span key={s.url}>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener noreferrer" title={s.title}>{s.publisher ?? s.title}</a></span>)}</p>; };
+
+function CompareHead({ inst, children }) {
+  const { t } = useApp();
+  return <><div className="head bleed t-yellow"><div><h1>{t(inst ? 'cmp.inst_title' : 'cmp.title')}</h1><p>{t(inst ? 'cmp.inst_lead' : 'cmp.lead', { n: MAX })}</p></div><PeriodSelect /></div>
+    <nav className="tabs" aria-label={t('cmp.tabs')}><Link to="/bandingkan" aria-current={inst ? undefined : 'page'}>{t('cmp.tab_officials')}</Link><Link to="/bandingkan/institusi" aria-current={inst ? 'page' : undefined}>{t('cmp.tab_inst')}</Link></nav>{children}</>;
+}
+function Adder({ label, full, value, options, onAdd }) {
+  const { t } = useApp(), stop = value.length >= MAX;
+  return <div className="filters"><label className="field grow"><span>{label}</span><select value="" disabled={stop} onChange={(e) => onAdd(e.target.value)}><option value="">{stop ? full : t('cmp.choose')}</option>{options.filter(([k]) => !value.includes(k)).map(([k, x]) => <option key={k} value={k}>{x}</option>)}</select></label></div>;
+}
+
+/** Officials: who they are. The only score shown is the total of the institution they lead. */
 export function Compare() {
-  const { t, f, n, dataset, period, cls } = useApp();
-  usePageTitle(t('nav.compare'));
-  const [sp, setSp] = useSearchParams();
-  const slugs = (sp.get('s') ?? '').split(',').filter(Boolean).slice(0, 4);
+  const { t, f, dataset, period } = useApp();
+  usePageTitle(t('cmp.title'));
+  const [sp, setSp] = useSearchParams(), slugs = fmtId(sp);
   const set = (xs) => setSp(xs.length ? { s: xs.join(',') } : {}, { replace: true });
   const { data } = useApi(period && `/officials?${qs({ dataset, period })}`);
   return (
     <div className="wrap">
-      <div className="head bleed t-yellow"><div><h1>{t('cmp.title')}</h1><p>{t('cmp.lead')}</p></div><PeriodSelect /></div>
-      <div className="filters"><label className="field grow"><span>{t('cmp.add')}</span><select value="" disabled={slugs.length >= 4} onChange={(e) => set([...slugs, e.target.value])}><option value="">{slugs.length >= 4 ? t('cmp.full') : t('cmp.choose')}</option>{(data?.items ?? []).filter((x) => !slugs.includes(x.slug)).map((x) => <option key={x.slug} value={x.slug}>{x.full_name}, {f(x, 'title')}</option>)}</select></label></div>
+      <CompareHead><Adder label={t('cmp.add')} full={t('cmp.full', { n: MAX })} value={slugs} onAdd={(x) => set([...slugs, x])} options={(data?.items ?? []).map((x) => [x.slug, `${x.full_name}, ${f(x, 'title')}`])} /></CompareHead>
       {!slugs.length ? <Status empty={t('cmp.empty')} /> : <CompareTable key={slugs.join()} slugs={slugs} remove={(s) => set(slugs.filter((x) => x !== s))} period={period} />}
     </div>
   );
 }
+const LEVEL = { S3: 0, S2: 1, S1: 2 };
 function CompareTable({ slugs, remove, period }) {
   const res = slugs.map((s) => useCompareOne(s, period));
-  const { t, f, n, cls, meta } = useApp();
+  const { t, f, n, d, lang, meta } = useApp();
   const bad = res.find((r) => r.error);
   if (bad || res.some((r) => !r.data) || !meta) return <Status loading={!bad} error={bad?.error} />;
-  const xs = res.map((r) => r.data);
-  const cell = (v, key) => <td key={key} className="num">{v === null || v === undefined ? <span className="muted">{t('common.no_data')}</span> : <><b>{n(v, 1)}</b><span className="btrack" style={{ display: 'block', marginTop: 5, maxWidth: 170 }}><i className={tone(v, meta.bands)} style={{ width: `${v}%` }} /></span></>}</td>;
+  const xs = res.map((r) => r.data), now = (o) => o.appointments.filter((x) => !x.end_date);
+  const facts = (o, ...kinds) => o.facts.filter((x) => kinds.includes(x.kind)).sort((a, b) => (LEVEL[a.degree] ?? 3) - (LEVEL[b.degree] ?? 3));
+  const Facts = ({ list, more }) => (list.length || more ? <><ul>{list.map((x, i) => <li key={i}>{f(x, 'title')}{x.organization && <span className="muted">{x.organization}</span>}{(x.year_start || x.year_end) && <span className="muted">{[...new Set([x.year_start, x.year_end].filter(Boolean))].join('\u2013')}</span>}</li>)}</ul><Sources xs={[more, ...list.map((x) => x.source)]} /></> : <NoData />);
+  const row = (label, cell, cls) => <tr className={cls}><th scope="row">{label}</th>{xs.map((o) => <td key={o.slug}>{cell(o)}</td>)}</tr>;
+  const has = (...k) => xs.some((o) => facts(o, ...k).length);
   return (
-    <>{xs.some((o) => o.assessment.provisional) && <p className="muted small" style={{ marginBottom: 16 }}>{t('dir.proxy_note')}</p>}<div className="scroll"><table style={{ minWidth: 260 + xs.length * 170 }}>
-      <thead><tr><th style={{ width: 230 }} />{xs.map((o) => <th key={o.slug}><div style={{ maxWidth: 96, marginBottom: 8 }}><Photo o={o} size="cmp" /></div>{o.photo && <Emblem e={o.appointments.find((x) => !x.end_date)?.emblem} name={f(o.appointments[0], 'inst')} size={40} />}<Link to={`/kabinet/${o.slug}`}>{o.full_name}</Link><div className="muted" style={{ fontWeight: 400 }}>{f(o.appointments[0], 'title')}</div><button className="btn sm" style={{ marginTop: 8 }} onClick={() => remove(o.slug)}>{t('cmp.remove')}</button></th>)}</tr></thead>
+    <><div className="scroll"><table className="cmpt" style={{ '--n': xs.length }}>
+      <thead><tr><td />{xs.map((o) => <th key={o.slug} scope="col"><div className="face"><Photo o={o} size="cmp" /></div><Link to={`/kabinet/${o.slug}`}>{o.full_name}</Link><button className="btn sm" onClick={() => remove(o.slug)} aria-label={`${t('cmp.remove')} ${o.full_name}`}>{t('cmp.remove')}</button></th>)}</tr></thead>
       <tbody>
-        <tr><td><b>{t('score.overall')}</b></td>{xs.map((o) => <td key={o.slug} style={{ font: '600 26px/1.1 var(--serif)' }}>{n(o.assessment.overall)}</td>)}</tr>
-        <tr><td>{t('table.class')}</td>{xs.map((o) => <td key={o.slug}><Badge code={o.assessment.classification} /></td>)}</tr>
-        <tr><td>{t('score.completeness')}</td>{xs.map((o) => <td key={o.slug} className="num">{n(o.assessment.completeness, 1)}%</td>)}</tr>
-        {meta.criteria.map((c) => <tr key={c.code}><td>{f(c, 'name')} <span className="muted">{c.weight}%</span></td>{xs.map((o) => cell(o.assessment.criteria.find((x) => x.code === c.code)?.score, o.slug))}</tr>)}
-        {meta.dimensions.map((c) => <tr key={c.code}><td className="muted">{f(c, 'name')}</td>{xs.map((o) => cell(o.assessment.dimensions[c.code]?.score, o.slug))}</tr>)}
-      </tbody></table></div></>
+        {row(t('profile.posts'), (o) => <ul>{now(o).map((x) => <li key={x.id}>{f(x, 'title')}<span className="muted">{t('profile.since')} {d(x.start_date)}</span></li>)}</ul>)}
+        {row(t('cmp.score'), (o) => (o.assessment.overall === null ? <NoData /> : <><b className="big">{n(o.assessment.overall, 1)}</b><Badge code={o.assessment.classification} short /></>))}
+        {row(t('fact.education'), (o) => <Facts list={facts(o, 'education')} />)}
+        {has('career') && row(t('fact.career'), (o) => <Facts list={facts(o, 'career')} />)}
+        {has('public_position') && row(t('fact.public_position'), (o) => <Facts list={facts(o, 'public_position')} />)}
+        {row(t('profile.party'), (o) => (o.party || facts(o, 'political').length ? <>{o.party && <b className="sub">{o.party.name === 'Nonpartai' ? t('common.nonparty') : o.party.name}</b>}<Facts list={facts(o, 'political')} more={o.party?.source} /></> : <NoData />))}
+        {has('business') && row(t('fact.business'), (o) => <Facts list={facts(o, 'business')} />)}
+        {row(t('lhkpn.net'), (o) => { const w = o.lhkpn[0]; return w ? <><b>{w.rounded && `${t('lhkpn.about')} `}{rupiah(w.net_wealth, lang)}</b><span className="muted sub">{t('cmp.report', { y: w.report_year })}</span><Sources xs={[w.source]} /></> : <NoData />; })}
+        {xs.some((o) => o.lhkpn[0]?.total_assets) && row(t('lhkpn.assets'), (o) => (o.lhkpn[0]?.total_assets ? rupiah(o.lhkpn[0].total_assets, lang) : <NoData />))}
+        {xs.some((o) => o.lhkpn[0]?.liabilities) && row(t('lhkpn.debt'), (o) => (o.lhkpn[0]?.liabilities ? rupiah(o.lhkpn[0].liabilities, lang) : <NoData />))}
+      </tbody></table></div><p className="muted small after">{t('cmp.score_note')}</p></>
   );
 }
 const useCompareOne = (s, period) => useApi(period && `/officials/${s}?period=${period}`);
+
+/** Institutions: this is where scores are compared, aspect by aspect. */
+export function CompareInstitutions() {
+  const { t, f, n, num, d, dataset, period, meta } = useApp();
+  usePageTitle(t('cmp.inst_title'));
+  const [sp, setSp] = useSearchParams(), codes = fmtId(sp);
+  const set = (xs) => setSp(xs.length ? { s: xs.join(',') } : {}, { replace: true });
+  const { data, error } = useApi(period && `/officials?${qs({ dataset, period })}`), list = useApi(period && `/institutions?${qs({ dataset, period })}`);
+  const all = useMemo(() => (data && list.data ? joined(list.data, data.items) : []), [data, list.data]);
+  const xs = codes.map((c) => all.find((x) => x.code === c)).filter(Boolean), ready = data && list.data && meta;
+  const mid = (get) => { const v = all.map(get).filter((x) => x !== null && x !== undefined).map(Number).sort((a, b) => a - b), h = v.length >> 1; return v.length ? (v.length % 2 ? v[h] : Math.round((v[h - 1] + v[h]) * 50) / 100) : null; };
+  const part = (x, c) => (x.a?.criteria && !Array.isArray(x.a.criteria) ? x.a.criteria[c] : x.a?.criteria?.find((y) => y.code === c)?.score) ?? null;
+  const bar = (v) => (v === null ? <NoData /> : <><b>{n(v, 1)}</b><span className="btrack"><i className={tone(v, meta.bands)} style={{ width: `${v}%` }} /></span></>);
+  const row = (label, cell, median = null, cls) => <tr className={cls}><th scope="row">{label}</th>{xs.map((x) => <td key={x.code}>{cell(x)}</td>)}<td className="med">{median}</td></tr>;
+  const total = mid((x) => x.a?.overall);
+  return (
+    <div className="wrap">
+      <CompareHead inst><Adder label={t('cmp.inst_add')} full={t('cmp.inst_full', { n: MAX })} value={codes} onAdd={(x) => set([...codes, x])} options={[...all].sort((a, b) => f(a, 'name').localeCompare(f(b, 'name'))).map((x) => [x.code, f(x, 'name')])} /></CompareHead>
+      {!codes.length ? <Status empty={t('cmp.inst_empty')} /> : !ready ? <Status loading={!(error ?? list.error)} error={error ?? list.error} /> : <>
+        <div className="scroll"><table className="cmpt" style={{ '--n': xs.length + 1 }}>
+          <thead><tr><td />{xs.map((x) => <th key={x.code} scope="col"><div className="face"><Emblem e={x.emblem} name={f(x, 'name')} size={64} wide={2} /></div><span>{f(x, 'name')}</span><button className="btn sm" onClick={() => set(codes.filter((c) => c !== x.code))} aria-label={`${t('cmp.remove')} ${f(x, 'name')}`}>{t('cmp.remove')}</button></th>)}<th scope="col" className="med">{t('cmp.median')}</th></tr></thead>
+          <tbody>
+            {row(t('cmp.total'), (x) => (x.a?.overall === null || x.a?.overall === undefined ? <NoData /> : <><b className="big">{n(x.a.overall, 1)}</b><Badge code={x.a.classification} short /></>), total !== null && <b className="big">{n(total, 1)}</b>)}
+            {meta.criteria.map((c) => <tr key={c.code}><th scope="row">{f(c, 'name')} <span className="muted">{c.weight}%</span></th>{xs.map((x) => <td key={x.code}>{bar(part(x, c.code))}</td>)}<td className="med">{bar(mid((x) => part(x, c.code)))}</td></tr>)}
+            {row(t('dir.sector'), (x) => t(`sector.${x.sector}`))}
+            {row(t('cmp.cabinet_n'), (x) => <><b className="big">{x.os.length}</b><ul>{x.os.map((o) => <li key={o.slug}><Link to={`/kabinet/${o.slug}`}>{o.full_name}</Link></li>)}</ul></>)}
+            {row(t('cmp.staff'), (x) => (x.staff ? <><b className="big">{num(x.staff.count)}</b><span className="muted sub">{t('cmp.staff_asof', { d: d(x.staff.as_of) })}</span>{f(x.staff, 'note') && <span className="muted sub">{f(x.staff, 'note')}</span>}<Sources xs={[x.staff.source]} /></> : <NoData />))}
+          </tbody></table></div><p className="muted small after">{t('cmp.staff_note')}</p></>}
+    </div>
+  );
+}
 
 export function Changes() {
   const { t, f, d, dataset, period } = useApp();

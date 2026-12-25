@@ -58,7 +58,7 @@ Run the backup daily and keep a copy elsewhere.
 
 ## Android
 
-Install `ICPM-1.4.0.apk` on Android 8.0 or newer. Allow installation from the file manager when asked. The app opens with data bundled on 23 December 2026. Under **Lainnya**, enter your server address to receive live data and photos.
+Install `ICPM-1.5.0.apk` on Android 8.0 or newer. Allow installation from the file manager when asked. The app opens with data bundled on 25 December 2026. Under **Lainnya**, enter your server address to receive live data and photos.
 
 To rebuild it, for example with another launcher icon:
 

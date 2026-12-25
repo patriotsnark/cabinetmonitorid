@@ -182,6 +182,15 @@ test('three years on one scheme, each read against its own results', async () =>
   const d = (await get(`${V}/officials/budi-santoso?period=2026`)).b, by = new Map(d.assessment.criteria.flatMap((c) => c.indicators).map((i) => [i.code, i.evidence?.data_year ?? null])); assert.deepEqual([by.get('X17'), by.get('X0'), by.get('X8'), by.get('X15')], [2026, 2025, 2024, null]);
   assert.deepEqual(d.history.map((h) => h.code), ['2024', '2025', '2026']); assert.equal(d.history[2].overall, d.assessment.overall);
 });
+test('institutions carry aspect scores and sourced staff numbers for the comparison page', async () => {
+  const xs = (await get(`${V}/institutions?period=2025`)).b, k = xs.find((x) => x.code === 'kemenkeu'), withStaff = xs.filter((x) => x.staff);
+  assert.equal(Object.keys(k.assessment.criteria).length, 6); assert.equal(k.staff.count, 77826); assert.equal(k.staff.as_of, '2025-04-11');
+  assert.equal(withStaff.length, 55); assert.ok(withStaff.every((x) => x.staff.count > 0 && /^https:/.test(x.staff.source.url)));
+  const o = (await get(`${V}/overview?period=2025`)).b.criteria.find((c) => c.code === 'accountability'), v = xs.map((x) => x.assessment.criteria.accountability).sort((a, b) => a - b);
+  assert.ok(Math.abs(o.median - (v[32] + v[33]) / 2) < 0.011); // one count per institution, the same median everywhere
+  const snap = (await get(`${V}/snapshot`)).b; assert.equal(snap.institutions.length, 66);
+});
+
 test('institutions are grouped by coordinating ministry', async () => {
   const xs = (await get(`${V}/institutions`)).b, g = Object.groupBy(xs, (x) => x.sector); assert.deepEqual(Object.keys(g).sort(), ['ekonomi', 'hilirisasi', 'hukum', 'infra', 'lainnya', 'pangan', 'pm', 'pmk', 'polkam']);
   for (const [k, v] of Object.entries(g)) assert.equal(v.filter((x) => x.kind === 'coordinating').length, k === 'lainnya' ? 0 : 1, k); assert.ok(g.hilirisasi.some((x) => x.code === 'esdm') && g.lainnya.some((x) => x.code === 'kemenkeu'));
